@@ -27,11 +27,20 @@ Requisitos: **Node.js 22.13 o superior**. No hace falta cuenta ni API key.
 
 | Cliente | Cómo |
 |---|---|
-| Claude Code | `claude mcp add matiz --scope user -- npx -y matiz-mcp` |
+| Claude Code (recomendado: plugin) | `/plugin install matiz --marketplace ruloCode/matiz-mcp` — trae el servidor y la skill `mejorar-interfaz` |
+| Claude Code (solo el servidor) | `claude mcp add matiz --scope user -- npx -y matiz-mcp` |
 | Codex | `codex mcp add matiz -- npx -y matiz-mcp` (en `~/.codex/config.toml` sube `startup_timeout_sec = 60`) |
 | VS Code (Copilot) | `code --add-mcp '{"name":"matiz","command":"npx","args":["-y","matiz-mcp"]}'` |
 | Claude Desktop, Cursor, Gemini CLI, Windsurf | `{"mcpServers":{"matiz":{"command":"npx","args":["-y","matiz-mcp"]}}}` en su archivo de configuración |
 | Zed | `{"context_servers":{"matiz":{"command":"npx","args":["-y","matiz-mcp"]}}}` en `settings.json` |
+
+### «Mejora mi interfaz»: sin buscar referencias
+
+El caso para el que está hecho Matiz es el pedido vago: *«mejora mi interfaz»*, *«quiero que mi sitio se vea bien»*. El agente no te pide referencias: lee tu proyecto, busca y elige referencias medidas del corpus, mide lo que tienes contra ellas, diseña en el Estudio, implementa y te entrega un antes y después con cifras. Ese flujo llega por tres vías, según tu cliente:
+
+- **Claude Code con el plugin:** la skill `mejorar-interfaz` se activa sola con esas frases (o con `/matiz:mejorar-interfaz`).
+- **Cualquier cliente MCP:** las instrucciones del servidor le indican al agente que siga ese flujo, y el prompt `mejorar_interfaz` lo trae completo (en Claude Code: `/mcp__matiz__mejorar_interfaz`).
+- **Cursor, Codex u otros agentes con archivo de reglas:** `npx -y matiz-mcp playbook >> AGENTS.md` (o a `.cursor/rules/matiz.md`) deja el flujo fijo en el proyecto.
 
 Las rutas exactas de cada archivo de configuración están en [matiz-mcp.vercel.app](https://matiz-mcp.vercel.app/#instalar). El catálogo completo, con el ADN de cada marca, se puede recorrer en [matiz-mcp.vercel.app/explorar](https://matiz-mcp.vercel.app/explorar/).
 
@@ -89,6 +98,7 @@ pnpm eval                  # exactitud del clasificador contra research/eval
 pnpm ask <tool> '<json>'   # llama una tool y guarda sus imágenes en .ask/
 pnpm export-pack           # empaqueta el corpus actual para distribuir
 pnpm build:site            # regenera la landing con las cifras reales del corpus
+pnpm build:plugin          # regenera el plugin de Claude Code (skill) desde src/playbook.ts
 ```
 
 ## Tools

@@ -1,0 +1,16 @@
+{
+  "name": "matiz",
+  "owner": {
+    "name": "RuloCode"
+  },
+  "metadata": {
+    "description": "Matiz: referencias de diseño medidas para tu agente."
+  },
+  "plugins": [
+    {
+      "name": "matiz",
+      "source": "./plugin",
+      "description": "Referencias de diseño medidas (sitios y apps de iOS) + Estudio, y una skill que mejora tu interfaz sin que busques referencias."
+    }
+  ]
+}

@@ -34,6 +34,12 @@ async function main() {
     await import("./server.js");
     return;
   }
+  if (cmd === "playbook") {
+    // el flujo para pedidos vagos, para pegarlo en AGENTS.md, .cursor/rules o el CLAUDE.md del proyecto
+    const { improvePlaybook } = await import("./playbook.js");
+    say(improvePlaybook());
+    return;
+  }
   if (cmd === "help" || flag("help")) {
     say(
       [
@@ -47,6 +53,10 @@ async function main() {
         "  npx -y matiz-mcp gallery [--port 4040] [--no-open]   galería local estilo Mobbin",
         "  npx -y matiz-mcp studio  [--port 4040] [--no-open]   Estudio: el lienzo donde tu agente diseña pantallas",
         "  npx -y matiz-mcp stats",
+        "  npx -y matiz-mcp playbook        el flujo «mejora mi interfaz» en Markdown (para AGENTS.md o reglas de Cursor)",
+        "",
+        "En Claude Code, el plugin trae el servidor y la skill que se activa sola con «mejora mi interfaz»:",
+        "  /plugin install matiz --marketplace ruloCode/matiz-mcp",
         "",
         "Datos en ~/.matiz (cámbialo con MATIZ_HOME).",
       ].join("\n"),
