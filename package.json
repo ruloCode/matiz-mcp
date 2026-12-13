@@ -63,7 +63,10 @@
     "inspect": "npx @modelcontextprotocol/inspector tsx src/cli.ts",
     "deep": "tsx scripts/deep.ts",
     "prepublishOnly": "npm run typecheck && npm test",
-    "seed:apps": "tsx scripts/seed-apps.ts"
+    "seed:apps": "tsx scripts/seed-apps.ts",
+    "reclassify:apps": "tsx scripts/reclassify-apps.ts",
+    "eval:ios": "tsx scripts/eval-ios.ts",
+    "remeasure:apps": "tsx scripts/remeasure-apps.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",

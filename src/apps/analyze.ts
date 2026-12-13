@@ -32,7 +32,8 @@ const std = (xs: number[]) => {
 
 // ------------------------------------------------------------------ enmarcado
 
-const CLOCK = /^\s*\d{1,2}[:.]\d{2}\s*$/;
+// "9:41", "7:36 PM", "19.05": la barra de estado de cualquier generación de iPhone
+const CLOCK = /^\s*\d{1,2}[:.]\d{2}(\s?([ap]\.?\s?m\.?))?\s*$/i;
 
 /** El reloj de la barra de estado: la marca más confiable de dónde empieza la pantalla. */
 export function findClock(ocr: OcrLine[] | null | undefined): OcrLine | undefined {
@@ -72,6 +73,26 @@ export function borderColor(img: Img): { rgb: Rgb; uniform: number } {
   return { rgb, uniform };
 }
 
+/** Parte del borde (arriba y lados) donde cada muestra se parece a la vecina (fondo liso o degradado). */
+export function borderSmoothness(img: Img): number {
+  const step = Math.max(1, Math.floor(Math.min(img.w, img.h) / 150));
+  let ok = 0;
+  let n = 0;
+  const pair = (x0: number, y0: number, x1: number, y1: number) => {
+    n++;
+    if (dist(rgbAt(img, x0, y0), rgbAt(img, x1, y1)) < 10) ok++;
+  };
+  for (let x = step; x < img.w; x += step) {
+    // el borde de abajo no: los teléfonos recortados lo tocan con la pantalla
+    pair(x - step, 1, x, 1);
+  }
+  for (let y = step; y < img.h; y += step) {
+    pair(1, y - step, 1, y);
+    pair(img.w - 2, y - step, img.w - 2, y);
+  }
+  return n ? ok / n : 0;
+}
+
 export interface FrameResult {
   framing: Framing;
   screen?: Box;
@@ -89,8 +110,8 @@ export interface FrameResult {
 export function detectFrame(img: Img, ocr?: OcrLine[] | null): FrameResult {
   const notes: string[] = [];
   const clock = findClock(ocr);
-  // interfaz sola: el reloj está pegado arriba a la izquierda
-  if (clock && clock.y < 0.07 && clock.x < 0.3) {
+  // interfaz sola: el reloj está pegado arriba (a la izquierda; centrado en los iPhone con botón)
+  if (clock && ((clock.y < 0.07 && clock.x < 0.3) || clock.y < 0.04)) {
     return { framing: "raw", screen: { x: 0, y: 0, w: 1, h: 1 }, statusBottom: Math.min(0.12, clock.y + clock.h * 1.8), cropped: false, notes };
   }
   const aspect = img.h / img.w;
@@ -99,8 +120,10 @@ export function detectFrame(img: Img, ocr?: OcrLine[] | null): FrameResult {
     notes.push("sin texto reconocido: se asume interfaz sola por la proporción y el borde variado");
     return { framing: "raw", screen: { x: 0, y: 0, w: 1, h: 1 }, statusBottom: 0.06, cropped: false, notes };
   }
-  if (mbg.uniform < 0.5) {
-    notes.push(`fondo de marketing no uniforme (${Math.round(mbg.uniform * 100)} % del borde de un color): no se encontró un teléfono`);
+  // un degradado es liso (vecinos casi iguales); una foto o un arte de fondo no
+  const smooth = borderSmoothness(img);
+  if (smooth < 0.7) {
+    notes.push(`fondo con textura (${Math.round(smooth * 100)} % del borde liso): arte o foto, no un teléfono sobre un fondo`);
     return { framing: "promo", cropped: false, notes };
   }
   const reject = (why: string): FrameResult => {
@@ -108,18 +131,26 @@ export function detectFrame(img: Img, ocr?: OcrLine[] | null): FrameResult {
     return { framing: "promo", cropped: false, notes };
   };
 
-  // por fila: dónde empieza y termina lo que no es fondo de marketing (2 px seguidos distintos)
+  // por fila: dónde empieza y termina lo que no es fondo de marketing (2 px seguidos distintos).
+  // El fondo se sigue píxel a píxel desde el borde: un degradado cambia despacio y se absorbe;
+  // el borde del teléfono es un salto.
   const T = 14;
-  const off = (x: number, y: number) => dist(rgbAt(img, x, y), mbg.rgb) > T;
   const g = Math.max(1, Math.floor(img.h / 400));
   const rows: Array<{ y: number; l: number; r: number }> = [];
+  const scan = (y: number, from: number, to: number, dir: 1 | -1): number => {
+    let bg = rgbAt(img, from, y);
+    for (let x = from; dir > 0 ? x < to : x > to; x += dir) {
+      const c = rgbAt(img, x, y);
+      if (dist(c, bg) > T && dist(rgbAt(img, x + dir, y), bg) > T) return x;
+      bg = c;
+    }
+    return -1;
+  };
   for (let y = 0; y < img.h; y += g) {
-    let l = -1;
-    for (let x = 0; x < img.w - 1; x++) if (off(x, y) && off(x + 1, y)) { l = x; break; }
+    const l = scan(y, 0, img.w - 1, 1);
     if (l < 0) { rows.push({ y, l: -1, r: -1 }); continue; }
-    let r = l;
-    for (let x = img.w - 1; x > l; x--) if (off(x, y) && off(x - 1, y)) { r = x; break; }
-    rows.push({ y, l, r });
+    const r = scan(y, img.w - 1, l, -1);
+    rows.push({ y, l, r: r < 0 ? l : r });
   }
   const wide = (row: { l: number; r: number }) => row.l >= 0 && row.r - row.l >= img.w * 0.45;
   // fila ancla: la del reloj, o la fila ancha más cercana al 60 % de la altura

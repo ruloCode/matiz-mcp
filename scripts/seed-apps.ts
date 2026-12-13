@@ -7,6 +7,7 @@ import { HOME } from "../src/db.js";
 import { captureApp } from "../src/apps/capture.js";
 import { appsDb } from "../src/apps/db.js";
 import { closeDecoder } from "../src/apps/pixels.js";
+import { closeBrowser } from "../src/capture/capture.js";
 import { lookupApps } from "../src/apps/store.js";
 
 interface Seed {
@@ -41,5 +42,6 @@ for (const s of todo) {
   }
 }
 await closeDecoder();
+await closeBrowser();
 writeFileSync(join(HOME, "seed-apps-failures.json"), JSON.stringify(failures, null, 1));
 console.log(`\n${ok} apps capturadas, ${failures.length} fallas en ${((Date.now() - t0) / 60000).toFixed(1)} min`);

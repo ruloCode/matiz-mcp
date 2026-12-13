@@ -82,26 +82,10 @@ export function matchesExpectation(app: StoreApp, expect?: CaptureAppOptions["ex
   return undefined;
 }
 
-export async function captureApp(input: string, o: CaptureAppOptions = {}): Promise<{ app: StoredApp; ms: number; ocr: boolean }> {
-  const t0 = Date.now();
-  const country = o.country ?? "us";
-  const store = o.store ?? (await resolveApp(input, country));
-  if (!store) throw new Error(`No encontré «${input}» en la App Store (${country}).`);
-  const bad = matchesExpectation(store, o.expect);
-  if (bad) throw new Error(`La app no coincide con la semilla: ${bad}.`);
-  const urls = (store.screenshotUrls ?? []).slice(0, o.maxScreens ?? 8);
-  if (!urls.length) throw new Error(`${store.trackName} no tiene capturas de iPhone en la App Store (${country}).`);
-
-  // id estable; si el nombre choca con otra app, se le suma el id de la tienda
-  let id = o.id ?? `app:${appSlug(store.trackName)}`;
-  const clash = appsDb().prepare("SELECT store_id FROM apps WHERE id = ?").get(id) as { store_id: number } | undefined;
-  if (clash && clash.store_id !== store.trackId) id = `${id}-${store.trackId}`;
-  const slug = id.replace(/^app:/, "");
-
-  const files = [];
-  for (let i = 0; i < urls.length; i++) files.push(await ensureScreenFiles(slug, i, urls[i]));
+/** Mide capturas ya bajadas (OCR + enmarcado + medida + tipo). Sirve a la captura y a pnpm remeasure:apps. */
+export async function measureShots(id: string, files: Array<{ shot: string; thumb: string; url: string }>): Promise<{ screens: AppScreen[]; ocr: boolean }> {
   const ocr = ocrImages(files.map((f) => f.shot));
-
+  const urls = files.map((f) => f.url);
   const screens: AppScreen[] = [];
   for (let i = 0; i < files.length; i++) {
     const lines = ocr?.get(files[i].shot) ?? null;
@@ -123,6 +107,28 @@ export async function captureApp(input: string, o: CaptureAppOptions = {}): Prom
     }
     screens.push({ id: `${id}#${i}`, appId: id, idx: i, imageUrl: urls[i], shot: files[i].shot, thumb: files[i].thumb, measure });
   }
+  return { screens, ocr: !!ocr };
+}
+
+export async function captureApp(input: string, o: CaptureAppOptions = {}): Promise<{ app: StoredApp; ms: number; ocr: boolean }> {
+  const t0 = Date.now();
+  const country = o.country ?? "us";
+  const store = o.store ?? (await resolveApp(input, country));
+  if (!store) throw new Error(`No encontré «${input}» en la App Store (${country}).`);
+  const bad = matchesExpectation(store, o.expect);
+  if (bad) throw new Error(`La app no coincide con la semilla: ${bad}.`);
+  const urls = (store.screenshotUrls ?? []).slice(0, o.maxScreens ?? 8);
+  if (!urls.length) throw new Error(`${store.trackName} no tiene capturas de iPhone en la App Store (${country}).`);
+
+  // id estable; si el nombre choca con otra app, se le suma el id de la tienda
+  let id = o.id ?? `app:${appSlug(store.trackName)}`;
+  const clash = appsDb().prepare("SELECT store_id FROM apps WHERE id = ?").get(id) as { store_id: number } | undefined;
+  if (clash && clash.store_id !== store.trackId) id = `${id}-${store.trackId}`;
+  const slug = id.replace(/^app:/, "");
+
+  const files = [];
+  for (let i = 0; i < urls.length; i++) files.push(await ensureScreenFiles(slug, i, urls[i]));
+  const { screens, ocr } = await measureShots(id, files.map((f, i) => ({ ...f, url: urls[i] })));
 
   const rec: AppRecord = {
     id,

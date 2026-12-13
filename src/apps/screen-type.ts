@@ -62,7 +62,11 @@ export interface ScreenTypeResult {
 const THRESHOLD = 1;
 
 export function classifyScreen(lines: string[] | OcrLine[], metrics?: { photo_share?: number; text_density?: number }): ScreenTypeResult {
-  const texts = (lines as Array<string | OcrLine>).map((l) => (typeof l === "string" ? l : l.t));
+  const raw = (lines as Array<string | OcrLine>).map((l) => (typeof l === "string" ? l : l.t));
+  // el teclado abierto llega como decenas de letras sueltas: es ruido para las reglas, pero dice algo
+  const keys = raw.filter((t) => /^\s*[\p{L}\d]\s*$/u.test(t)).length;
+  const keyboard = keys >= 8;
+  const texts = keyboard ? raw.filter((t) => !/^\s*[\p{L}\d]\s*$/u.test(t) && !/^(123|space|return|espacio|intro|ABC)$/i.test(t.trim())) : raw;
   if (!texts.length) return { type: "other", confidence: 0, reasons: ["sin texto reconocido"] };
   const all = texts.join(" \n ");
   const score = new Map<ScreenType, { s: number; why: string[] }>();
@@ -79,6 +83,7 @@ export function classifyScreen(lines: string[] | OcrLine[], metrics?: { photo_sh
     const uniq = [...new Set(hits.map((h) => h.toLowerCase().trim()))];
     add(r.type, r.w * Math.min(3, 1 + (uniq.length - 1) * 0.5), `${r.why}: «${uniq.slice(0, 3).join("», «")}»`);
   }
+  if (keyboard) add("editor", 0.6, `teclado abierto (${keys} teclas reconocidas)`);
   // forma: muchas filas cortas = lista; poco texto y titular = bienvenida
   const short = texts.filter((t) => t.length <= 40).length;
   if (texts.length >= 9 && short / texts.length > 0.7) add("list", 0.8, `${texts.length} líneas, casi todas cortas (filas)`);

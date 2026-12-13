@@ -20,7 +20,7 @@ Este MCP invierte eso: **el dato estructurado es lo principal y la imagen lo aco
 | Costo | plan Pro + créditos por búsqueda | local; la captura es lo único que tarda |
 | Cobertura hoy | enorme (iOS + web + flujos) | lo que captures; arranca con ~170 sitios web |
 
-Lo que Mobbin hace mejor y aquí todavía no existe: **flujos multipantalla** y **apps iOS**. Ver la hoja de ruta.
+Lo que Mobbin hace mejor y aquí todavía no existe: **flujos multipantalla**. Desde 0.4 hay **apps de iOS** (ver abajo), con menos volumen que un catálogo pagado pero medidas.
 
 ## Piezas
 
@@ -56,12 +56,33 @@ src/
 - **Sin dependencias nativas.** `node:sqlite` trae FTS5. Las miniaturas se reescalan con un canvas en una pestaña en blanco del mismo Chromium, no con sharp.
 - **Corpus fuera del repo.** Los screenshots de sitios de terceros son referencia local. El repo solo lleva la lista de URLs.
 
+## Apps de iOS (0.4)
+
+```text
+nombre / id / URL ──API pública de Apple (iTunes Search/Lookup)──► capturas de iPhone (CDN, 886 px)
+   │                                                                   │
+   │                       OCR de Vision (binario Swift, solo macOS) ◄─┤
+   │                                                                   ▼
+   └──────────────► apps/analyze.ts (TS puro sobre RGBA que decodifica Chromium)
+                      1) enmarcado: raw (interfaz sola) · framed (teléfono en un montaje) · promo (arte)
+                      2) dentro de la pantalla: máscara de fotos → paleta con roles, tema, limpieza,
+                         elevación por halo (sombra / borde / plano) y radio por ajuste de esquina
+                      3) screen-type.ts: tipo por reglas sobre el texto, con motivos
+                      4) aggregate.ts: lo que se repite entre pantallas (el acento exige ≥ 2)
+```
+
+- **Las capturas de la App Store son marketing.** Por eso el primer paso es el enmarcado: un montaje con titular y teléfono se recorta a la pantalla; el arte promocional no se mide. El reloj de la barra de estado (`9:41`) que encuentra el OCR fija dónde empieza la pantalla.
+- **Las fotos no son la paleta.** Una máscara por mosaicos (textura, colores fuera de los planos, vecinos) saca fotos e ilustraciones antes de contar colores; el acento sale de texto o piezas sólidas de color que se repiten.
+- **Sin texto no hay tipo.** Fuera de macOS no hay OCR: las pantallas se miden igual pero quedan sin tipo, y la respuesta lo dice.
+- **Nada de Apple en el paquete.** Viajan las medidas y la URL pública de cada captura; la imagen se baja al pedirla.
+- **El sistema de iOS del Estudio solo trae lo que Apple publica** (Dynamic Type, colores del sistema, 44 pt, 393×852). El radio sale de las apps medidas; las alturas de barras no se inventan (`env(safe-area-inset-*)`).
+
 ## Hoja de ruta
 
 1. **Similitud visual.** Embeddings de imagen (SigLIP o UIClip vía transformers.js, local) por sección, para tener `find_similar` por imagen y búsquedas tipo "algo que se vea así" con una captura. UIClip también puntúa calidad: sirve como filtro de gusto.
 2. **Alternativas libres de tipografía.** Metadatos de `google/fonts` (OFL/Apache) para proponer el equivalente libre de cada familia comercial (Söhne → Inter/Geist; GT Super → Fraunces…) por clase y métricas.
 3. **Flujos.** Capturar recorridos públicos (signup, pricing → checkout) con Playwright scripteado y guardar la secuencia de pantallas. Se puede reutilizar el vocabulario de acciones de `research/taxonomy.json`.
-4. **Móvil.** Viewport de 390 px por sitio (responsive real) y, más adelante, apps.
+4. **Móvil.** Viewport de 390 px por sitio (hecho en 0.1) y apps de iOS (0.4). Falta: flujos dentro de una app y Android.
 5. **Motion DNA.** Duraciones, easing y librerías (ya se detectan gsap, lenis, framer y lottie) más filmstrip de scroll.
 6. **Branding.** Logo (SVG del header), favicon, og:image y voz (titulares) por sitio, para buscar identidades y no solo pantallas.
 7. **Crítica con LLM opcional.** Hoy la crítica es 100% medición. Se puede sumar una lectura cualitativa con las imágenes lado a lado, anclada en las cifras.
