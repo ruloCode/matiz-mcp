@@ -83,4 +83,4 @@ la salida real de las tools o de los scripts de evaluación, nunca escritas a ma
 - [ ] 6.4 Merge a `main`, tag `v0.4.0`, workflow de publicación en verde
 - [ ] 6.5 HOME limpio: `npx -y matiz-mcp@0.4.0` importa sitios y apps; búsqueda iOS con imagen;
       `check_screen` de una pantalla iOS
-- [ ] 6.6 Archivar el cambio en `openspec/changes/archive/` y mover specs a `openspec/specs/`
+- [x] 6.6 Archivar el cambio en `openspec/changes/archive/` y mover specs a `openspec/specs/`
