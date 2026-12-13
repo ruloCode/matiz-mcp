@@ -1,0 +1,482 @@
+[
+ {
+  "ref_id": "app:airbnb#3",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "shadow"
+ },
+ {
+  "ref_id": "app:airbnb#5",
+  "framing": "framed",
+  "type": "map",
+  "elevation": "shadow"
+ },
+ {
+  "ref_id": "app:n26#2",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:n26#7",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:ynab#6",
+  "framing": "framed",
+  "type": "other",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:ynab#7",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:hopper#4",
+  "framing": "framed",
+  "type": "other",
+  "elevation": "border"
+ },
+ {
+  "ref_id": "app:hopper#3",
+  "framing": "framed",
+  "type": "other",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:clear#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:clear#1",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:uber#2",
+  "framing": "framed",
+  "type": "search",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:uber#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:todoist#6",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:todoist#5",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:fantastical-calendar#6",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:fantastical-calendar#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:notion#6",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:notion#1",
+  "framing": "framed",
+  "type": "home",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:flo-cycle-period-tracker#5",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:flo-cycle-period-tracker#0",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "border"
+ },
+ {
+  "ref_id": "app:flighty#4",
+  "framing": "framed",
+  "type": "map",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:flighty#3",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:finch#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:finch#6",
+  "framing": "framed",
+  "type": "other",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:uala#2",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:uala#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:mercury#2",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "border"
+ },
+ {
+  "ref_id": "app:mercury#7",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:robinhood#1",
+  "framing": "framed",
+  "type": "paywall",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:robinhood#5",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:copilot#3",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:copilot#2",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "shadow"
+ },
+ {
+  "ref_id": "app:linear-mobile#3",
+  "framing": "framed",
+  "type": "editor",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:linear-mobile#5",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:wanderlog#6",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "shadow"
+ },
+ {
+  "ref_id": "app:wanderlog#7",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:stoic-journal-mental-health#4",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:stoic-journal-mental-health#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:revolut#4",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:revolut#2",
+  "framing": "framed",
+  "type": "chat",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:tiimo#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:tiimo#4",
+  "framing": "framed",
+  "type": "chat",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:notion-calendar#1",
+  "framing": "framed",
+  "type": "calendar",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:notion-calendar#3",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:citymapper#4",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:citymapper#6",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:didi-rider#5",
+  "framing": "framed",
+  "type": "list",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:didi-rider#6",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:cash-app#2",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:cash-app#3",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:ladder-strength-training-plans#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:ladder-strength-training-plans#4",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:amie#2",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:amie#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:coinbase#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:coinbase#4",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:slack#4",
+  "framing": "framed",
+  "type": "chat",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:slack#3",
+  "framing": "framed",
+  "type": "chat",
+  "elevation": "border"
+ },
+ {
+  "ref_id": "app:venmo#2",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:venmo#0",
+  "framing": "framed",
+  "type": "other",
+  "elevation": "border"
+ },
+ {
+  "ref_id": "app:monzo-bank#2",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:monzo-bank#0",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:timepage#5",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:timepage#4",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:day-one#3",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:day-one#0",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:zero#1",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "border"
+ },
+ {
+  "ref_id": "app:zero#4",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:sleep-cycle#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:sleep-cycle#6",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:goodnotes#4",
+  "framing": "framed",
+  "type": "editor",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:goodnotes#3",
+  "framing": "framed",
+  "type": "other",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:nu#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:nu#6",
+  "framing": "framed",
+  "type": "list",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:nequi-colombia#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:nequi-colombia#0",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:tripsy#2",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:tripsy#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:gentler-streak-workout-tracker#5",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:gentler-streak-workout-tracker#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ }
+]

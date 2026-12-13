@@ -122,7 +122,7 @@ export function detectFrame(img: Img, ocr?: OcrLine[] | null): FrameResult {
   }
   // un degradado es liso (vecinos casi iguales); una foto o un arte de fondo no
   const smooth = borderSmoothness(img);
-  if (smooth < 0.7) {
+  if (smooth < 0.64) {
     notes.push(`fondo con textura (${Math.round(smooth * 100)} % del borde liso): arte o foto, no un teléfono sobre un fondo`);
     return { framing: "promo", cropped: false, notes };
   }
@@ -167,20 +167,50 @@ export function detectFrame(img: Img, ocr?: OcrLine[] | null): FrameResult {
   const fits = (row: { l: number; r: number }, tol: number) => row.l >= 0 && Math.abs(row.l - medL) <= tol && Math.abs(row.r - medR) <= tol;
   const straight = img.w * 0.02;
   const corner = img.w * 0.09;
-  let top = ai;
-  while (top > 0 && fits(rows[top - 1], corner)) top--;
-  let bot = ai;
-  while (bot < rows.length - 1 && fits(rows[bot + 1], corner)) bot++;
+  // un destello o un sello que pisa el borde corta pocas filas: se salta hasta 4 % del alto
+  const gapMax = Math.ceil((img.h * 0.04) / g);
+  const extend = (from: number, dir: 1 | -1) => {
+    let end = from;
+    for (let i = from + dir, miss = 0; i >= 0 && i < rows.length; i += dir) {
+      if (fits(rows[i], corner)) { end = i; miss = 0; }
+      // una fila sin nada distinto del fondo no puede estar dentro de un teléfono (tarjetas sueltas)
+      else if (rows[i].l < 0 || ++miss > gapMax) break;
+    }
+    return end;
+  };
+  let top = extend(ai, -1);
+  let bot = extend(ai, 1);
+  // el cuerpo del teléfono es el tramo recto más largo (con los mismos cortes tolerados). Lo que sobresale arriba o abajo (sellos, tarjetas) no es teléfono.
+  let runS = -1;
+  let runE = -2;
+  let s = -1;
+  let gap = 0;
+  for (let i = top; i <= bot; i++) {
+    if (fits(rows[i], straight)) {
+      if (s < 0) s = i;
+      gap = 0;
+      if (i - s > runE - runS) { runS = s; runE = i; }
+    } else if (s >= 0 && (rows[i].l < 0 || ++gap > gapMax)) { s = -1; gap = 0; }
+  }
+  const span = bot - top + 1;
+  const runLen = runE - runS + 1;
+  const phoneW = medR - medL;
+  if (runLen < span * 0.6 && runLen * g < img.h * 0.25) return reject("los bordes no son rectos: teléfono girado o forma irregular");
+  // la proporción se mide con todo el teléfono, también lo que tapa una tarjeta encima
+  const fullH = span * g;
+  if (runLen < span) {
+    const cornerRows = Math.ceil((phoneW * 0.15) / g);
+    top = Math.max(top, runS - cornerRows);
+    bot = Math.min(bot, runE + cornerRows);
+  }
   const mid = rows.slice(top, bot + 1).filter((row) => fits(row, straight));
   const wobble = Math.max(std(mid.map((x) => x.l)), std(mid.map((x) => x.r))) / img.w;
-  const phoneW = medR - medL;
   const phoneH = (bot - top + 1) * g;
-  if (mid.length < (bot - top + 1) * 0.6) return reject("los bordes no son rectos: teléfono girado o forma irregular");
   if (wobble > 0.012) return reject("los bordes no son rectos: teléfono girado o forma irregular");
   if (phoneW < img.w * 0.45) return reject(`el teléfono mide ${Math.round((phoneW / img.w) * 100)} % del ancho (mínimo 45 %)`);
   if (phoneW > img.w * 0.985) return reject("lo que difiere del fondo ocupa todo el ancho: no hay un teléfono separado del fondo");
   if ((phoneW * phoneH) / (img.w * img.h) < 0.25) return reject(`el teléfono cubre ${Math.round(((phoneW * phoneH) / (img.w * img.h)) * 100)} % de la imagen (mínimo 25 %)`);
-  const ratio = phoneW / phoneH;
+  const ratio = phoneW / fullH;
   if (ratio < 0.38 || ratio > 0.95) return reject(`proporción ${ratio.toFixed(2)} fuera de la de un teléfono`);
 
   // marco: desde el borde exterior hacia adentro, mientras siga el color del marco
@@ -627,6 +657,8 @@ function measureElevation(
     const thick = median(comp.map((p) => Math.min(vRun[p], hRun[p])));
     const lStd = std(comp.filter((_, k) => k % 3 === 0).map((p) => Ls[p]));
     const boxArea = (x1 - x0 + 1) * (y1 - y0 + 1);
+    // una línea fina que no encierra nada es un divisor de lista, no el borde de una tarjeta
+    if (thick <= 2 && (x1 - x0 < rw * 0.06 || y1 - y0 < rh * 0.03)) continue;
     if (thick <= 2) border++;
     else if (lStd >= 0.003 && comp.length < boxArea * 0.6) {
       shadow++;
