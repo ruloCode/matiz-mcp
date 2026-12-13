@@ -4,6 +4,7 @@
 // tools para composición, pares tipográficos, paletas con evidencia, crítica y gusto.
 import { ELEVATION_PUBLISHED } from "./apps/types.js";
 import { iosDesignMd } from "./studio/ios-system.js";
+import { ROUTING, improvePlaybook } from "./playbook.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -106,7 +107,9 @@ const server = new McpServer(
   { name: "matiz", version: VERSION },
   {
     instructions:
-      "Referencias de diseño como datos. Flujo recomendado para diseñar algo nuevo: " +
+      "Referencias de diseño como datos. " +
+      ROUTING +
+      "Flujo recomendado para diseñar algo nuevo: " +
       "1) get_composition para decidir qué secciones y en qué orden; 2) search_references por cada sección clave " +
       "(mira las imágenes: los tokens dicen el qué, la imagen el cómo); 3) suggest_palettes y suggest_type_pairings " +
       "para fijar la identidad con evidencia; 4) get_design_md de la referencia elegida como base de tokens; " +
@@ -875,7 +878,24 @@ server.registerTool(
 registerStudioTools(server);
 registerStudioPrompt(server);
 
-// ---------------------------------------------------------------- prompt
+// ---------------------------------------------------------------- prompts
+server.registerPrompt(
+  "mejorar_interfaz",
+  {
+    title: "Mejorar mi interfaz",
+    description:
+      "Para un pedido vago («mejora mi interfaz», «que mi sitio se vea bien»): el agente entiende el proyecto, busca y elige " +
+      "referencias medidas, mide lo que hay, diseña en el Estudio, implementa y entrega un antes y después con cifras.",
+    argsSchema: {
+      target: z.string().optional().describe("Qué mejorar: URL local, página o pantalla (por defecto, la principal)"),
+      scope: z.string().optional().describe("Alcance: 'pulir sin cambiar la marca', 'rediseño completo'…"),
+    },
+  },
+  ({ target, scope }) => ({
+    messages: [{ role: "user", content: { type: "text", text: improvePlaybook({ target, scope }) } }],
+  }),
+);
+
 server.registerPrompt(
   "design_from_references",
   {

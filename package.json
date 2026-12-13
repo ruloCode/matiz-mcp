@@ -66,7 +66,8 @@
     "seed:apps": "tsx scripts/seed-apps.ts",
     "reclassify:apps": "tsx scripts/reclassify-apps.ts",
     "eval:ios": "tsx scripts/eval-ios.ts",
-    "remeasure:apps": "tsx scripts/remeasure-apps.ts"
+    "remeasure:apps": "tsx scripts/remeasure-apps.ts",
+    "build:plugin": "tsx scripts/build-plugin.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",

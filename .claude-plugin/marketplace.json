@@ -1,0 +1,13 @@
+{
+  "name": "matiz",
+  "owner": {
+    "name": "RuloCode"
+  },
+  "plugins": [
+    {
+      "name": "matiz",
+      "source": "./plugin",
+      "description": "Referencias de diseño medidas (sitios y apps de iOS) + Estudio, y una skill que mejora tu interfaz sin que busques referencias."
+    }
+  ]
+}
