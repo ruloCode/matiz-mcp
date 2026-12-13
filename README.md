@@ -147,6 +147,17 @@ URL pública ──Playwright──► extract.browser.js ──► RawPage ─�
 - **Local.** El corpus vive en `~/.matiz` (`MATIZ_HOME`), nunca en el repo.
 - **Cero dependencias nativas.** Usa `node:sqlite` con FTS5, que viene en Node ≥ 22.5.
 
+### Exactitud
+
+Se mide contra etiquetas puestas a ciegas desde la imagen, con un set para ajustar y un holdout que el ajuste nunca vio y que se corre una sola vez.
+
+| Qué | Ajuste | Holdout |
+|---|---|---|
+| Tipo de sección web (`pnpm eval`) | 70 % (160 secciones) | 59,2 % |
+| Enmarcado de capturas de iOS: interfaz, teléfono en montaje o arte (`pnpm eval:ios`) | 85,0 % (80) | 76,6 % (64) |
+| Tipo de pantalla de iOS | 35,9 % | 18,5 % |
+| Elevación de iOS (sombra / borde / plano) | 36 % | 21 %: **no se publica** (la puerta pide 80 %) |
+
 Más detalle en [docs/arquitectura.md](docs/arquitectura.md). El estudio de qué hay en el ecosistema está en [docs/panorama.md](docs/panorama.md), y la ingeniería inversa del contrato de Mobbin en [research/](research/).
 
 ## Scripts

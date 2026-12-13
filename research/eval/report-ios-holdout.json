@@ -1,0 +1,205 @@
+{
+ "set": "holdout",
+ "date": "2026-12-13",
+ "framing": {
+  "n": 64,
+  "accuracy": 0.766,
+  "per_type": [
+   {
+    "type": "framed",
+    "gold": 29,
+    "predicted": 36,
+    "precision": 0.69,
+    "recall": 0.86
+   },
+   {
+    "type": "promo",
+    "gold": 33,
+    "predicted": 26,
+    "precision": 0.85,
+    "recall": 0.67
+   },
+   {
+    "type": "raw",
+    "gold": 2,
+    "predicted": 2,
+    "precision": 1,
+    "recall": 1
+   }
+  ],
+  "top_confusions": [
+   {
+    "confusion": "promo → framed",
+    "n": 11
+   },
+   {
+    "confusion": "framed → promo",
+    "n": 4
+   }
+  ]
+ },
+ "screen_type": {
+  "n": 27,
+  "accuracy": 0.185,
+  "per_type": [
+   {
+    "type": "calendar",
+    "gold": 1,
+    "predicted": 1,
+    "precision": 0,
+    "recall": 0
+   },
+   {
+    "type": "chat",
+    "gold": 0,
+    "predicted": 3,
+    "precision": 0,
+    "recall": null
+   },
+   {
+    "type": "detail",
+    "gold": 8,
+    "predicted": 2,
+    "precision": 1,
+    "recall": 0.25
+   },
+   {
+    "type": "editor",
+    "gold": 2,
+    "predicted": 0,
+    "precision": null,
+    "recall": 0
+   },
+   {
+    "type": "home",
+    "gold": 6,
+    "predicted": 1,
+    "precision": 0,
+    "recall": 0
+   },
+   {
+    "type": "list",
+    "gold": 7,
+    "predicted": 0,
+    "precision": null,
+    "recall": 0
+   },
+   {
+    "type": "other",
+    "gold": 3,
+    "predicted": 19,
+    "precision": 0.16,
+    "recall": 1
+   },
+   {
+    "type": "stats",
+    "gold": 0,
+    "predicted": 1,
+    "precision": 0,
+    "recall": null
+   }
+  ],
+  "top_confusions": [
+   {
+    "confusion": "list → other",
+    "n": 5
+   },
+   {
+    "confusion": "detail → other",
+    "n": 5
+   },
+   {
+    "confusion": "home → other",
+    "n": 4
+   },
+   {
+    "confusion": "list → chat",
+    "n": 2
+   },
+   {
+    "confusion": "editor → other",
+    "n": 2
+   },
+   {
+    "confusion": "calendar → chat",
+    "n": 1
+   },
+   {
+    "confusion": "detail → home",
+    "n": 1
+   },
+   {
+    "confusion": "home → calendar",
+    "n": 1
+   },
+   {
+    "confusion": "home → stats",
+    "n": 1
+   }
+  ]
+ },
+ "elevation": {
+  "n": 24,
+  "accuracy": 0.208,
+  "per_type": [
+   {
+    "type": "border",
+    "gold": 2,
+    "predicted": 1,
+    "precision": 0,
+    "recall": 0
+   },
+   {
+    "type": "flat",
+    "gold": 8,
+    "predicted": 7,
+    "precision": 0.14,
+    "recall": 0.13
+   },
+   {
+    "type": "none",
+    "gold": 11,
+    "predicted": 5,
+    "precision": 0.6,
+    "recall": 0.27
+   },
+   {
+    "type": "shadow",
+    "gold": 3,
+    "predicted": 11,
+    "precision": 0.09,
+    "recall": 0.33
+   }
+  ],
+  "top_confusions": [
+   {
+    "confusion": "none → flat",
+    "n": 4
+   },
+   {
+    "confusion": "flat → shadow",
+    "n": 4
+   },
+   {
+    "confusion": "none → shadow",
+    "n": 4
+   },
+   {
+    "confusion": "border → shadow",
+    "n": 2
+   },
+   {
+    "confusion": "flat → none",
+    "n": 2
+   },
+   {
+    "confusion": "shadow → flat",
+    "n": 2
+   },
+   {
+    "confusion": "flat → border",
+    "n": 1
+   }
+  ]
+ }
+}

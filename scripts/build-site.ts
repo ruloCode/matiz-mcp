@@ -8,6 +8,8 @@ import { designDocCount } from "../src/design-docs.js";
 import { fontAvailability, normalizeFamily } from "../src/analysis/fonts.js";
 import { aggregateComposition } from "../src/analysis/composition.js";
 import { critique } from "../src/analysis/critique.js";
+import { allApps } from "../src/apps/db.js";
+import { ELEVATION_PUBLISHED } from "../src/apps/types.js";
 
 const homes = homeSites();
 const spectrum = homes
@@ -142,6 +144,33 @@ const scene = sceneSrc && (() => {
   };
 })();
 
+// iOS: apps con paleta completa y ≥ 3 pantallas medidas, repartidas por el tono del acento.
+// La elevación solo se muestra si pasó su puerta (design.md: ≥ 80 %); en 0.4.0 no pasó.
+const elevationOk = ELEVATION_PUBLISHED;
+const apps = allApps();
+const iosPool = apps
+  .filter((a) => a.summary && a.summary.measured >= 3)
+  .map((a) => ({ a, s: a.summary! }))
+  .filter(({ s }) => s.palette.background && s.palette.surface && s.palette.text && s.palette.accent && s.theme !== "mixed")
+  .map((x) => ({ ...x, o: toOklch(parseColor(x.s.palette.accent!)!) }))
+  .filter((x) => x.o.C >= 0.06)
+  .sort((x, y) => x.o.H - y.o.H);
+const iosPick = Array.from({ length: Math.min(12, iosPool.length) }, (_, i) => iosPool[Math.floor((i * iosPool.length) / Math.min(12, iosPool.length))]);
+const ios = apps.length
+  ? {
+      count: apps.length,
+      screens: apps.reduce((n, a) => n + a.screens.filter((s) => s.measure.framing !== "promo").length, 0),
+      apps: iosPick.map(({ a, s }) => ({
+        name: a.name.split(/[:\-–—]/)[0].trim(),
+        theme: s.theme,
+        palette: s.palette,
+        radius: s.radius,
+        clean: s.clean_share,
+        elevation: elevationOk && s.elevation && s.elevation !== "none" ? s.elevation : undefined,
+      })),
+    }
+  : null;
+
 const data = {
   generated: new Date().toISOString().slice(0, 10),
   brands: new Set(all.map((s) => s.host)).size,
@@ -161,6 +190,7 @@ const data = {
   sectionExample,
   pricingPages,
   scene,
+  ios,
 };
 const SITE_URL = (process.env.SITE_URL ?? "https://matiz-mcp.vercel.app").replace(/\/$/, "");
 const tpl = readFileSync("site/template.html", "utf8");

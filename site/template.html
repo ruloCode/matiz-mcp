@@ -194,6 +194,25 @@ section.block { padding-block: clamp(56px, 9vw, 110px); }
 .flow code { font-size: 0.8125rem; }
 .flow p { color: var(--muted); font-size: 0.9375rem; }
 
+/* ---------- iOS: teléfonos dibujados con lo medido ---------- */
+.phones { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1000px) { .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } .phones .phone:nth-child(n+7) { display: none; } }
+.phone { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-width: 0; }
+.phone .dev { aspect-ratio: 393 / 852; border-radius: 26px; border: 1px solid var(--line); padding: 26px 10px 10px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.phone .dev .rows { display: grid; gap: 9px; padding: 4px 2px; }
+.phone .dev .tabs { margin-top: auto; display: flex; justify-content: space-around; padding-top: 8px; }
+.phone .dev .tabs b { width: 14px; height: 14px; border-radius: 5px; opacity: .55; }
+.phone .dev .tabs b.on { opacity: 1; }
+.phone .dev i { display: block; height: 7px; border-radius: 4px; }
+.phone .dev .h { width: 62%; height: 11px; }
+.phone .dev .blk { padding: 10px; display: grid; gap: 6px; }
+.phone .dev .btn-a { height: 22px; border-radius: 999px; margin-top: 4px; }
+.phone figcaption { display: grid; gap: 2px; font-size: 0.8125rem; align-content: start; }
+.phone figcaption b { font-weight: 600; overflow-wrap: anywhere; }
+.phone figcaption span { color: var(--muted); }
+.ios-note { color: var(--muted); font-size: 0.8125rem; margin-top: 14px; }
+
 /* ---------- prompts ---------- */
 .prompts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 900px) { .prompts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -337,6 +356,7 @@ footer.site .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify
       <a href="#demo">Cómo funciona</a>
       <a href="#datos">Herramientas</a>
       <a href="#estudio">Estudio</a>
+      <a href="#ios">iOS</a>
       <a href="#instalar">Instalar</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
@@ -487,6 +507,24 @@ footer.site .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify
     </div>
   </section>
 
+  <section class="block" id="ios" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="pill">Nuevo en 0.4 · Apps de iOS</span>
+        <h2>También apps de iPhone, medidas</h2>
+        <p id="ios-sub">Las capturas de la App Store son marketing: Matiz separa la interfaz del montaje y mide solo la pantalla. Paleta con rol, si es limpia, su radio y el tipo de pantalla, con el motivo.</p>
+      </div>
+      <div class="phones" id="phones"></div>
+      <p class="ios-note">Cada teléfono está dibujado con los valores medidos de esa app (fondo, superficie, texto, acento y radio), no es su captura. Las imágenes de la App Store no vienen en el paquete: se bajan cuando las pides.</p>
+      <div class="flow">
+        <div><code>capture_app</code><p>Agrega cualquier app de iPhone por nombre, id o URL de la App Store.</p></div>
+        <div><code>search_references</code><p>«ajustes de iOS oscuros y limpios»: tipo de pantalla, tema, industria y estilo medido.</p></div>
+        <div><code>create_board</code><p><code>base_ref: "ios"</code>: Dynamic Type, colores del sistema y 393×852, verificados en las guías de Apple.</p></div>
+        <div><code>check_screen</code><p>Marca objetivos de menos de 44 pt y texto de menos de 11 pt.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
@@ -528,7 +566,7 @@ footer.site .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify
       <div class="section-head"><h2>Preguntas frecuentes</h2></div>
       <div class="faq">
         <details><summary>¿Qué es un MCP de diseño?</summary><p>Un servidor que tu agente (Claude, Codex, Cursor…) puede llamar mientras trabaja. Matiz le responde con referencias de diseño medidas en vez de dejarlo adivinar.</p></details>
-        <details><summary>¿En qué se diferencia de Mobbin o Refero?</summary><p>Mobbin y Refero son catálogos curados enormes, con apps de iOS y flujos completos. Matiz mide sitios web públicos: te da tokens, composición, alternativas libres y la revisión de tu build, corre en tu máquina y es gratis. Se pueden usar juntos.</p></details>
+        <details><summary>¿En qué se diferencia de Mobbin o Refero?</summary><p>Mobbin y Refero son catálogos curados enormes, con flujos completos. Matiz mide sitios web públicos y apps de iPhone desde la App Store: te da tokens, composición, alternativas libres y la revisión de tu build, corre en tu máquina y es gratis. Se pueden usar juntos.</p></details>
         <details><summary>¿De dónde salen las referencias?</summary><p>De sitios públicos que Matiz abre con un navegador y mide. No copia catálogos de servicios de pago. Las capturas se guardan solo en tu máquina, y cada resultado cita la URL original.</p></details>
         <details><summary>¿Qué tan exacto es?</summary><p id="faq-acc">Colores, tamaños, tracking y radios se leen directo del navegador. El tipo de cada sección es una clasificación, y medimos su exactitud contra secciones etiquetadas a ciegas.</p></details>
         <details><summary>¿Hay una galería para ver las referencias?</summary><p>Sí. <code>npx -y <span data-pkg></span> gallery</code> abre en tu navegador una galería estilo Mobbin con todo tu corpus: filtros, ficha de datos y botones para copiar el blueprint o el DESIGN.md. Corre solo en tu máquina.</p></details>
@@ -779,6 +817,29 @@ footer.site .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify
   }
 
   // franja de acentos
+
+  // ---------- iOS: teléfonos dibujados con la medida de cada app ----------
+  {
+    const box = $("#phones");
+    const apps = (D.ios && D.ios.apps) || [];
+    if (!apps.length) { const sec = $("#ios"); if (sec) sec.remove(); }
+    if (D.ios && D.ios.apps && $("#ios-sub")) $("#ios-sub").textContent += ` Hoy: ${fmt(D.ios.count)} apps y ${fmt(D.ios.screens)} pantallas de interfaz medidas.`;
+    const elev = { shadow: "sombra", border: "borde", flat: "plano", mixed: "mixta" };
+    for (const a of apps) {
+      const p = a.palette;
+      const r = Math.min(22, Math.max(4, Math.round((a.radius || 12) * 0.55)));
+      const lift = a.elevation === "shadow" ? "box-shadow:0 6px 16px rgba(0,0,0,.14);" : a.elevation === "border" ? `border:1px solid ${p.muted || "rgba(127,127,127,.3)"};` : "";
+      const blk = (rows) => `<div class="blk" style="background:${p.surface};border-radius:${r}px;${lift}">${rows}</div>`;
+      const line = (w, c) => `<i style="width:${w}%;background:${c};opacity:.85"></i>`;
+      const f = document.createElement("figure");
+      f.className = "phone";
+      f.style.margin = "0";
+      f.innerHTML = `<div class="dev" style="background:${p.background}" aria-hidden="true">${line(62, p.text).replace("<i", '<i class="h"')}${blk(line(80, p.text) + line(55, p.muted || p.text))}${blk(line(70, p.text) + line(40, p.muted || p.text))}<i class="btn-a" style="background:${p.accent}"></i><div class="rows">${[72, 58, 66, 48, 62].map((w) => line(w, p.muted || p.text)).join("")}</div>${blk(line(64, p.text) + line(84, p.muted || p.text) + line(36, p.muted || p.text))}<div class="tabs">${[1, 0, 0, 0].map((on) => `<b class="${on ? "on" : ""}" style="background:${on ? p.accent : p.muted || p.text}"></b>`).join("")}</div></div>
+        <figcaption><b>${esc(a.name)}</b><span>${a.theme === "dark" ? "oscura" : "clara"}${a.elevation ? " · " + elev[a.elevation] : ""}${a.radius ? " · radio " + a.radius + " pt" : ""}${typeof a.clean === "number" ? " · " + Math.round(a.clean * 100) + " % limpias" : ""}</span></figcaption>`;
+      box.appendChild(f);
+    }
+  }
+
   const strip = $("#strip"), readout = $("#readout");
   const show = (s) => (readout.innerHTML = s ? `<b>${esc(s.hex)}</b> · ${esc(s.host)}` : `${D.spectrum.length} acentos de ${fmt(D.brands)} marcas`);
   D.spectrum.forEach((s) => {
@@ -797,6 +858,8 @@ footer.site .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify
   // ---------- prompts ----------
   const prompts = [
     ["Busca heros oscuros de fintech con tipografía serif y dime qué tienen en común.", "search_references"],
+    ["Busca pantallas de ajustes de apps de iPhone, limpias y oscuras, y diséñame la mía en el Estudio con el sistema de iOS.", "search_references"],
+    ["Agrega la app de mi competencia (te paso el enlace de la App Store) y dime su paleta y qué tipos de pantalla tiene.", "capture_app"],
     ["¿Qué secciones lleva un landing de herramientas para desarrolladores y en qué orden?", "get_composition"],
     ["Dame el DESIGN.md de linear.app y adáptalo a mi marca, que es verde.", "get_design_md"],
     ["Muéstrame páginas de precios con 3 planes y toggle mensual/anual.", "search_references"],

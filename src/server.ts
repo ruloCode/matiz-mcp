@@ -141,7 +141,7 @@ server.registerTool(
       theme: z.enum(["light", "dark"]).optional(),
       industry: z.string().optional().describe("ai, devtools, fintech, productivity, design, ecommerce, health, education, marketing, media, travel, agency, hardware, hr, security, website-builder, social, food, nonprofit"),
       platform: z.enum(["web", "ios"]).optional().describe("web = sitios; ios = pantallas de apps de iPhone. Por defecto web, salvo que la consulta pida iOS/iPhone"),
-      screen_type: z.enum(SCREEN_TYPES as unknown as [ScreenType, ...ScreenType[]]).optional().describe("Solo con platform ios: tipo de pantalla"),
+      screen_type: z.enum(SCREEN_TYPES as unknown as [ScreenType, ...ScreenType[]]).optional().describe("Solo con platform ios: tipo de pantalla. Es un INDICIO por reglas sobre el texto (acierta 19–36 % contra etiquetas a ciegas; cada pantalla trae su motivo): mira las imágenes antes de confiar"),
       style: styleShape,
       project: z.string().optional().describe("Aplica la memoria de gusto de este proyecto al ranking"),
       page: z.enum(PAGE_TYPES).optional().describe("Solo esta clase de página (pricing, signup, about…). Sin filtro busca en todas"),
