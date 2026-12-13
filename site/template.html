@@ -556,7 +556,10 @@ footer.site .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify
   <div class="wrap">
     <span>Matiz · MIT · hecho por <a href="https://github.com/ruloCode" target="_blank" rel="noopener">RuloCode</a></span>
     <span id="foot-stats" style="font-variant-numeric:tabular-nums"></span>
-    <a href="https://www.npmjs.com/package/matiz-mcp" target="_blank" rel="noopener">npmjs.com/package/matiz-mcp</a>
+    <span style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="https://github.com/ruloCode/matiz-mcp" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/matiz-mcp" target="_blank" rel="noopener">npmjs.com/package/matiz-mcp</a>
+    </span>
   </div>
 </footer>
 
@@ -801,6 +804,10 @@ footer.site .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify
     ["Abre la galería y muéstrame heros oscuros de herramientas para desarrolladores.", "open_gallery"],
     ["Revisa http://localhost:3000 contra la referencia que elegimos y dime qué corregir.", "critique_against_reference"],
     ["Diseña en el Estudio de Matiz la página de mi producto: wireframe primero, después la versión real. Mídela antes de mostrármela.", "design_in_studio"],
+    ["Mejora la UI de este proyecto: compáralo en localhost con 3 referencias del corpus, rediseña en el Estudio y no me muestres nada mientras check_screen encuentre señales de plantilla.", "check_screen"],
+    ["Dame el kit de marca de stripe.com: colores con rol, componentes con su hover real y lo que la hace distinta.", "get_brand_kit"],
+    ["Encuéntrame secciones parecidas al hero de linear.app en otras marcas del corpus.", "find_similar"],
+    ["Recuerda para este proyecto: nada de degradados morados ni emoji haciendo de ícono.", "remember_taste"],
   ];
   $("#prompts").innerHTML = prompts
     .map(([p, t], i) => `<div class="prompt"><p id="pr-${i}">${esc(p)}</p><div class="row"><span>${t}</span><button class="icon-btn" type="button" data-copy-target="pr-${i}">Copiar</button></div></div>`)
