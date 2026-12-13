@@ -46,6 +46,16 @@ export async function lookupApp(id: number, country = "us", fetchImpl?: typeof f
   return d.results.find((r) => r.trackId === id && (r.kind ?? "software") === "software");
 }
 
+/** Varias apps en una sola consulta (la API acepta ids separados por coma): cuida el límite de Apple. */
+export async function lookupApps(ids: number[], country = "us", fetchImpl?: typeof fetch): Promise<Map<number, StoreApp>> {
+  const out = new Map<number, StoreApp>();
+  for (let i = 0; i < ids.length; i += 50) {
+    const d = await getJson(`${BASE}/lookup?id=${ids.slice(i, i + 50).join(",")}&country=${encodeURIComponent(country)}&entity=software`, fetchImpl);
+    for (const r of d.results) if (r.trackId) out.set(r.trackId, r);
+  }
+  return out;
+}
+
 export async function searchApps(term: string, country = "us", limit = 5, fetchImpl?: typeof fetch): Promise<StoreApp[]> {
   const d = await getJson(
     `${BASE}/search?term=${encodeURIComponent(term)}&entity=software&country=${encodeURIComponent(country)}&limit=${limit}`,

@@ -67,6 +67,8 @@ export interface CaptureAppOptions {
   id?: string;
   /** si se da, la app debe coincidir (semilla verificada) */
   expect?: { name?: string; developer?: string };
+  /** respuesta de la tienda ya consultada (semilla: lookup por lotes) */
+  store?: StoreApp;
 }
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
@@ -83,7 +85,7 @@ export function matchesExpectation(app: StoreApp, expect?: CaptureAppOptions["ex
 export async function captureApp(input: string, o: CaptureAppOptions = {}): Promise<{ app: StoredApp; ms: number; ocr: boolean }> {
   const t0 = Date.now();
   const country = o.country ?? "us";
-  const store = await resolveApp(input, country);
+  const store = o.store ?? (await resolveApp(input, country));
   if (!store) throw new Error(`No encontré «${input}» en la App Store (${country}).`);
   const bad = matchesExpectation(store, o.expect);
   if (bad) throw new Error(`La app no coincide con la semilla: ${bad}.`);

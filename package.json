@@ -62,7 +62,8 @@
     "reanalyze": "tsx scripts/reanalyze.ts",
     "inspect": "npx @modelcontextprotocol/inspector tsx src/cli.ts",
     "deep": "tsx scripts/deep.ts",
-    "prepublishOnly": "npm run typecheck && npm test"
+    "prepublishOnly": "npm run typecheck && npm test",
+    "seed:apps": "tsx scripts/seed-apps.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",
