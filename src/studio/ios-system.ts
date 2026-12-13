@@ -148,3 +148,43 @@ export function themeFromApp(app: StoredApp, fallbackRadius?: { value: number; f
   out.adjusted = notes;
   return out;
 }
+
+/** DESIGN.md del sistema de iOS (misma forma que el de un sitio: YAML de tokens + prosa), solo con valores de la HIG. */
+export function iosDesignMd(scheme: "light" | "dark"): string {
+  const t = iosTheme(scheme, measuredAppRadius());
+  const yaml = [
+    "---",
+    `name: iOS (${scheme === "dark" ? "oscuro" : "claro"})`,
+    "source: https://developer.apple.com/design/human-interface-guidelines",
+    "colors:",
+    ...Object.entries(t.colors).map(([k, v]) => `  ${k}: "${v}"`),
+    "system_colors:",
+    ...Object.entries(IOS_COLORS).map(([k, v]) => `  ${k}: "${v[scheme === "dark" ? 1 : 0]}"`),
+    "typography:",
+    "  family: SF Pro (web: Inter)",
+    ...IOS_TYPE.map((s) => `  ${s.style}: { size: ${s.size}pt, line_height: ${s.leading}pt, weight: ${s.weight}, emphasized: ${s.emphasized} }`),
+    "rounded:",
+    `  card: ${t.radius}px`,
+    "layout:",
+    `  viewport: ${IOS_VIEWPORT.width}x${IOS_VIEWPORT.height}pt`,
+    `  min_target: ${IOS_MIN_TARGET}pt`,
+    `  min_text: ${IOS_MIN_TEXT}pt`,
+    "---",
+  ];
+  const prose = [
+    `# iOS (${scheme === "dark" ? "oscuro" : "claro"})`,
+    "",
+    `Valores tomados de ${HIG_SOURCE}. Lo que Apple no publica como número (alturas de barras, márgenes de área segura) no está: usa \`env(safe-area-inset-*)\` y los componentes del sistema.`,
+    "",
+    "## Tipografía",
+    "Dynamic Type en su tamaño por defecto (Large). Body es 17 pt; nada por debajo de 11 pt (Caption 2). SF Pro no se puede cargar en una página: en la web, Inter; en código nativo, la fuente del sistema.",
+    "",
+    "## Color",
+    `Fondo ${t.colors.background}, superficies agrupadas en systemGray6 (${t.colors.surface}), separadores en systemGray4 (${t.colors.border}) y acento systemBlue (${t.colors.primary}). Los colores del sistema cambian entre claro y oscuro: usa el par, no un hex suelto.`,
+    ...(t.adjusted?.length ? ["", "Ajustes para que se lea: " + t.adjusted.join("; ") + "."] : []),
+    "",
+    "## Forma y toque",
+    `Controles de al menos ${IOS_MIN_TARGET}×${IOS_MIN_TARGET} pt. Radio de tarjeta ${t.radius}px (${t.adjusted?.find((x) => x.startsWith("radio")) ?? "por defecto"}). En iPhone, una barra de pestañas con 5 o menos.`,
+  ];
+  return [...yaml, "", ...prose, ""].join("\n");
+}

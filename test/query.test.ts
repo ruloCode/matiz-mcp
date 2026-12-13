@@ -6,7 +6,7 @@ import { understandQuery, matchStyle } from "../src/query.js";
 import { inferIndustry } from "../src/analysis/industry.js";
 import { classifySections } from "../src/analysis/sections.js";
 import { buildDna } from "../src/analysis/dna.js";
-import { IOS_TYPE, IOS_COLORS, iosTheme, iosCss } from "../src/studio/ios-system.js";
+import { IOS_TYPE, IOS_COLORS, iosTheme, iosCss, iosDesignMd } from "../src/studio/ios-system.js";
 import { themeCss } from "../src/studio/theme.js";
 import { contrastRatio, parseColor } from "../src/analysis/color.js";
 import { page, sec } from "./helpers.js";
@@ -91,4 +91,12 @@ test("iOS: el tema del tablero se lee (AA) y cada ajuste queda escrito", () => {
   }
   assert.match(iosCss(), /--text-ios-body: 17px;/);
   assert.match(themeCss(iosTheme("light")), /--text-ios-large-title--line-height: 41px;/);
+});
+
+test("DESIGN.md de iOS: solo valores de la HIG, con la escala Dynamic Type y los colores del sistema", () => {
+  const md = iosDesignMd("dark");
+  assert.match(md, /body: \{ size: 17pt, line_height: 22pt/);
+  assert.match(md, /caption-2: \{ size: 11pt/);
+  assert.match(md, /blue: "#0091FF"/);
+  assert.match(md, /min_target: 44pt/);
 });

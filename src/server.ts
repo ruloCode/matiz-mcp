@@ -3,6 +3,7 @@
 // (tokens, tipografía medida, secuencia de secciones, DESIGN.md) además de la imagen, y hay
 // tools para composición, pares tipográficos, paletas con evidencia, crítica y gusto.
 import { ELEVATION_PUBLISHED } from "./apps/types.js";
+import { iosDesignMd } from "./studio/ios-system.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -288,12 +289,16 @@ server.registerTool(
       "Exporta el sistema visual medido de un sitio como DESIGN.md (spec google-labs-code/design.md: YAML de tokens + prosa) " +
       "y/o tokens W3C DTCG en JSON. Úsalo como punto de partida del sistema de diseño, no como copia de la marca.",
     inputSchema: {
-      ref_id: z.string(),
+      ref_id: z.string().describe("Sitio del corpus, o 'ios' / 'ios-dark' para el sistema de Apple (HIG)"),
       format: z.enum(["design.md", "dtcg", "both"]).default("design.md"),
       name: z.string().optional().describe("Nombre del sistema resultante (por defecto el del sitio)"),
     },
   },
   guard(async (a) => {
+    if (a.ref_id === "ios" || a.ref_id === "ios-dark") {
+      if (a.format !== "design.md") return fail("Para iOS solo hay DESIGN.md (format: 'design.md'): los tokens de la HIG no se exportan como DTCG.");
+      return ok([text(iosDesignMd(a.ref_id === "ios-dark" ? "dark" : "light"))]);
+    }
     const site = findSite(a.ref_id);
     if (!site) return fail(`No está en el corpus: ${a.ref_id}`);
     const name = a.name ?? site.name;
