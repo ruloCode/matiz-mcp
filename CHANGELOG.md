@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.5.0 — 2026-12-13
+
+«Quiero mejorar mi interfaz» basta: con Matiz instalado ya no hay que buscar referencias.
+
+- **Plugin de Claude Code.** `/plugin install matiz --marketplace ruloCode/matiz-mcp` instala el servidor y la skill `mejorar-interfaz`, que se activa sola con pedidos vagos en español o inglés («quiero que mi sitio se vea mejor», «make my UI look better»). La skill es el playbook completo: leer el proyecto y el gusto guardado, criticar lo que hay contra una referencia, elegir composición, buscar referencias por sección, fijar paleta y tipografía con evidencia, diseñar y medir en el Estudio (también a 390 px), implementar, volver a criticar y reportar antes/después con números. Reglas: no pedir referencias al usuario, mejorar sin reemplazar la marca, citar la URL de cada decisión y no inventar el producto (precios, clientes, cifras o promesas salen del proyecto o quedan marcados para confirmar).
+- **El servidor enruta solo.** Las instrucciones del servidor, que ve cualquier cliente MCP, traen el flujo resumido, y hay un prompt nuevo `mejorar_interfaz` (`/mcp__matiz__mejorar_interfaz` en Claude Code) con `target` y `scope` opcionales.
+- **Otros agentes.** `npx -y matiz-mcp playbook` imprime el mismo playbook para pegarlo en `AGENTS.md` o en `.cursor/rules/`.
+- Prueba de punta a punta, sin decirle al agente que usara Matiz: «quiero que mi sitio se vea mejor, se ve muy básico» sobre una landing mediocre activó la skill, usó 11 tools y bajó los hallazgos de la crítica de 7 a 3 (ninguno alto), conservando el violeta de la marca.
+- Un test exige que el playbook nombre solo tools registradas y que los archivos del plugin coincidan con los generados (`pnpm build:plugin`).
+
 ## 0.4.0 — 2026-12-13
 
 Apps de iOS medidas y resultados más finos en todas las tools.

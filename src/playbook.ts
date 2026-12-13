@@ -40,6 +40,7 @@ El usuario pidió algo vago${o.target ? ` sobre ${o.target}` : ""}${o.scope ? ` 
 - **No le pidas referencias al usuario.** Encuéntralas tú en Matiz. Pregunta como máximo UNA cosa, y solo si después de leer el proyecto no sabes qué es el producto o para quién.
 - **Mejorar ≠ reemplazar.** Si hay marca (logo, color, tipografía propios), consérvala y mejora jerarquía, espaciado, contraste, composición y consistencia. Solo cambia la identidad si es genérica (fuente por defecto, azul de plantilla, degradado morado) o si el usuario lo pide.
 - **Cada decisión con evidencia.** «Títulos a 56 px porque las 3 referencias de fintech usan 52–64 px» y no «se ve mejor». Cita la URL original de cada referencia.
+- **No inventes el producto.** Precios, clientes, cifras, testimonios, promesas («sin tarjeta de crédito») y enlaces a páginas que no existen salen del proyecto o no van. Si el diseño pide un dato que no tienes, pon un marcador evidente y al final lista lo que el usuario debe confirmar.
 - **No muestres nada roto.** Nada sale con hallazgos de severidad alta de \`check_screen\` o \`critique_against_reference\`.
 
 ## 1. Entiende el proyecto (sin preguntar)
@@ -66,7 +67,7 @@ El usuario pidió algo vago${o.target ? ` sobre ${o.target}` : ""}${o.scope ? ` 
 - Si la estructura cambia, \`draft_wireframe\` primero.
 - \`put_screen\` por cada pantalla importante (en iOS con \`viewport: "ios"\`). Mira la miniatura que vuelve y corrige.
 - \`check_screen\` en cada una: corrige toda severidad alta y decide cada señal de plantilla (quítala o justifícala). Incluye el ancho de 390 px.
-- \`open_board\` y muéstraselo al usuario: **es el único punto de aprobación**. Si comenta, \`get_board\`, corrige y \`resolve_comment\`.
+- \`open_board\` y muéstraselo al usuario: **es el único punto de aprobación**. Si comenta, \`get_board\`, corrige y \`resolve_comment\`. Si no puedes esperar respuesta (modo no interactivo), sigue y deja el tablero abierto para que comente después.
 
 ## 6. Implementa y verifica
 - \`export_board\` e implementa en el código real del proyecto, con los tokens en su sistema (variables CSS o el tema de Tailwind), no valores sueltos.

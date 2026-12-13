@@ -3,6 +3,9 @@
   "owner": {
     "name": "RuloCode"
   },
+  "metadata": {
+    "description": "Matiz: referencias de diseño medidas para tu agente."
+  },
   "plugins": [
     {
       "name": "matiz",

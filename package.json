@@ -1,6 +1,6 @@
 {
   "name": "matiz-mcp",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Matiz: MCP de referencias de diseño: pantallas, secciones, marca y composición como DATOS (tokens, estructura, DESIGN.md), capturadas de la web pública.",
   "type": "module",
   "license": "MIT",

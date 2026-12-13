@@ -12,6 +12,7 @@ export function pluginFiles(version: string): Record<string, string> {
     ".claude-plugin/marketplace.json": json({
       name: "matiz",
       owner: { name: "RuloCode" },
+      metadata: { description: "Matiz: referencias de diseño medidas para tu agente." },
       plugins: [
         {
           name: "matiz",
