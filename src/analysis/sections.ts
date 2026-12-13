@@ -41,6 +41,15 @@ const count = (text: string, re: RegExp) => (text.match(re) ?? []).length;
 
 const CURRENCY = /([$€£¥]\s?\d)|(\b\d[\d.,]*\s?(usd|eur|cop|mxn)\b)/gi;
 const PERIOD = /(\/\s?(mo|month|mes|yr|year|año|user|usuario|seat)\b)|(\bper (month|user|seat|year|editor|member)\b)|(\b(al|por) mes\b)|(\bpor usuario\b)|(\bbilled (monthly|annually|yearly)\b)|(\bfacturado\b)/gi;
+// fechas de publicación: "Sep 16, 2026", "16 September 2026", "2 Oct 2026", "2026-09-16", "JULY 19, 2023"
+const MONTH = "(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|ene|abr|ago|dic)[a-z]*\\.?";
+const DATE = new RegExp(`\\b${MONTH}\\s\\d{1,2},?\\s(19|20)\\d\\d\\b|\\b\\d{1,2}\\s(de\\s)?${MONTH}\\s(de\\s)?(19|20)\\d\\d\\b|\\b(19|20)\\d\\d-\\d\\d-\\d\\d\\b`, "gi");
+/** Páginas de publicaciones: en ellas un bloque con fecha es una entrada, no un CTA ni una feature. */
+const POSTS_PATH = /\/(blog|news|noticias|changelog|releases?|release-notes|articles?|whats-new|updates|press|stories|journal|posts?)(\/|$|-)/i;
+const PRICING_PATH = /\/(pricing|plans?|precios|planes|tarifas)(\/|$|-)/i;
+// celdas típicas de una tabla de planes: "Unlimited", "Included", "Custom", "Not included", "Up to 5"
+const PLAN_CELL = /\b(unlimited|ilimitad[oa]s?|not included|included|incluid[oa]|custom|personalizado|up to|hasta)\b|[✓✔—–]/gi;
+const TIER = /\b(free|starter|basic|hobby|pro|plus|team|teams|business|scale|growth|enterprise|premium|gratis)\b/gi;
 const STATNUM = /\b\d[\d.,]*\s?(%|x|k\+?|m\+?|b\+?|t\+?|\+)(?=[\s.,;]|$)/gi;
 
 interface Ctx {
@@ -49,6 +58,8 @@ interface Ctx {
   viewportH: number;
   pageHeight: number;
   firstContentIdx: number; // primer bloque que no es navbar/banner
+  postsPage?: boolean; // la URL es un blog/changelog/noticias
+  pricingPage?: boolean; // la URL es la de planes/precios
 }
 
 interface Scored {
@@ -87,6 +98,10 @@ export function classifySection(s: RawSection, ctx: Ctx): { type: SectionType; c
     if (c.heading > 0 && (s.headingSizes[0] ?? 0) >= 36) add("hero", 0.2, `titular de ${Math.round(s.headingSizes[0])}px`);
   }
 
+  // páginas interiores (blog, changelog, precios): el "hero" es un encabezado bajo, solo título y bajada
+  if ((ctx.postsPage || ctx.pricingPage) && s.top < ctx.viewportH * 0.9 && c.heading >= 1 && s.textLength < 220 && s.height >= 60 && c.form === 0 && !c.table)
+    add("hero", ctx.index === ctx.firstContentIdx ? 0.65 : 0.5, "encabezado de página interior");
+
   // conversión
   // pricing exige precio Y periodo ("$20 /mes"); cifras sueltas como "$1.4T" no cuentan
   const prices = count(t, CURRENCY);
@@ -98,7 +113,16 @@ export function classifySection(s: RawSection, ctx: Ctx): { type: SectionType; c
   else if (prices >= 2 && periods >= 1 && (s.columns >= 2 || planWords)) add("pricing", 0.5, `${prices} precios con periodo en columnas`);
   else if (prices >= 2 && planWords && s.columns >= 2) add("pricing", 0.45, "precios + nombres de plan en columnas");
   if (planWords && s.columns >= 2 && prices >= 1) add("pricing", 0.15, "título de planes + columnas");
-  if (c.table > 0 && (prices >= 1 || has(t, /\bcompare\b|\bcomparar\b|\bvs\.?\b/))) add("comparison", 0.6, "tabla comparativa");
+  // una tabla llena de precios es la lista de precios; la comparación enfrenta planes por fila
+  if (c.table > 0 && prices >= 4 && !has(t, /\bcompare\b|\bcomparar\b/)) add("pricing", 0.65, `tabla con ${prices} precios`);
+  else if (c.table > 0 && (prices >= 1 || has(t, /\bcompare\b|\bcomparar\b|\bvs\.?\b/))) add("comparison", 0.6, "tabla comparativa");
+  const cells = count(t, PLAN_CELL);
+  const tiers = count(t, TIER);
+  if (c.table > 0 && tiers >= 3 && prices < 4) add("comparison", 0.6, "tabla con columnas de planes");
+  if (cells >= 4 && s.textLength < 1600 && c.heading <= 2) add("comparison", 0.55 + Math.min(0.2, cells * 0.02), `${cells} celdas de plan (incluido/ilimitado/…)`);
+  // en la página de precios, una franja baja con valores o checks por columna es una fila de la tabla de planes
+  if (ctx.pricingPage && s.height < 140 && s.textLength < 160 && c.heading === 0 && c.form === 0 && (s.columns >= 3 || cells >= 2 || c.svg + c.img >= 3))
+    add("comparison", 0.5, "fila de la tabla de planes");
   if (has(t, /\bvs\.?\s|versus|compared to|comparado con|alternativ/) && s.columns >= 2) add("comparison", 0.35, "lenguaje de comparación");
 
   const questions = count(t, /\?/g);
@@ -139,6 +163,13 @@ export function classifySection(s: RawSection, ctx: Ctx): { type: SectionType; c
   if (has(t, /\bour team\b|meet the team|nuestro equipo|el equipo detrás|\bleadership\b|quiénes somos/) && (c.img >= 3 || s.cards >= 3) && quotes < 2)
     add("team", 0.6, "equipo con fotos/tarjetas");
   if ((c.article >= 2 || c.time >= 2) && has(t, /blog|read more|leer más|min read|article|artículo|news/)) add("blog", 0.6, "artículos con fecha/lectura");
+  // una entrada (o lista de entradas) se reconoce por la fecha de publicación junto al título;
+  // las tablas de precios y los formularios también llevan fechas sueltas: no cuentan
+  const dates = count(t, DATE);
+  if (dates >= 1 && prices < 2 && !c.table && c.form === 0 && s.textLength < 2400) {
+    const w = dates >= 2 ? 0.7 : 0.5;
+    add("blog", w + (ctx.postsPage ? 0.15 : 0), dates >= 2 ? `${dates} fechas de publicación` : "entrada con fecha de publicación");
+  } else if (ctx.postsPage && has(t, /read more|leer más|min read|\bpublished\b|publicado|read story|view all posts|all posts/)) add("blog", 0.45, "página de publicaciones + enlace de lectura");
   if (c.video >= 1 || c.iframe >= 1) add("video", 0.35, "video embebido");
   if (c.img >= 8 && s.textLength < 400 && quotes < 2) add("gallery", 0.45, `${c.img} imágenes con poco texto`);
 
@@ -173,7 +204,13 @@ function isBannerLike(s: RawSection, index: number) {
   return index <= 1 && s.top < 140 && s.height < 80 && s.textLength < 160 && s.counts.link <= 3 && s.counts.heading === 0;
 }
 
-export function classifySections(sections: RawSection[], viewportH: number, pageHeight: number) {
+export function classifySections(sections: RawSection[], viewportH: number, pageHeight: number, url = "") {
+  let postsPage = false;
+  let pricingPage = false;
+  try {
+    postsPage = POSTS_PATH.test(new URL(url).pathname);
+    pricingPage = PRICING_PATH.test(new URL(url).pathname);
+  } catch {}
   let firstContentIdx = 0;
   for (let i = 0; i < sections.length; i++) {
     const s = sections[i];
@@ -184,7 +221,7 @@ export function classifySections(sections: RawSection[], viewportH: number, page
     }
   }
   return sections.map((s, index) =>
-    classifySection(s, { index, total: sections.length, viewportH, pageHeight, firstContentIdx }),
+    classifySection(s, { index, total: sections.length, viewportH, pageHeight, firstContentIdx, postsPage, pricingPage }),
   );
 }
 

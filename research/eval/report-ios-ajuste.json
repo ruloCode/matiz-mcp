@@ -1,0 +1,228 @@
+{
+ "set": "ajuste",
+ "date": "2026-12-13",
+ "framing": {
+  "n": 80,
+  "accuracy": 0.85,
+  "per_type": [
+   {
+    "type": "framed",
+    "gold": 43,
+    "predicted": 47,
+    "precision": 0.83,
+    "recall": 0.91
+   },
+   {
+    "type": "promo",
+    "gold": 37,
+    "predicted": 33,
+    "precision": 0.88,
+    "recall": 0.78
+   }
+  ],
+  "top_confusions": [
+   {
+    "confusion": "promo → framed",
+    "n": 8
+   },
+   {
+    "confusion": "framed → promo",
+    "n": 4
+   }
+  ]
+ },
+ "screen_type": {
+  "n": 39,
+  "accuracy": 0.359,
+  "per_type": [
+   {
+    "type": "calendar",
+    "gold": 1,
+    "predicted": 2,
+    "precision": 0.5,
+    "recall": 1
+   },
+   {
+    "type": "chat",
+    "gold": 4,
+    "predicted": 5,
+    "precision": 0.6,
+    "recall": 0.75
+   },
+   {
+    "type": "detail",
+    "gold": 9,
+    "predicted": 2,
+    "precision": 0.5,
+    "recall": 0.11
+   },
+   {
+    "type": "editor",
+    "gold": 2,
+    "predicted": 0,
+    "precision": null,
+    "recall": 0
+   },
+   {
+    "type": "home",
+    "gold": 8,
+    "predicted": 0,
+    "precision": null,
+    "recall": 0
+   },
+   {
+    "type": "list",
+    "gold": 6,
+    "predicted": 2,
+    "precision": 1,
+    "recall": 0.33
+   },
+   {
+    "type": "map",
+    "gold": 2,
+    "predicted": 2,
+    "precision": 0.5,
+    "recall": 0.5
+   },
+   {
+    "type": "other",
+    "gold": 6,
+    "predicted": 25,
+    "precision": 0.24,
+    "recall": 1
+   },
+   {
+    "type": "paywall",
+    "gold": 0,
+    "predicted": 1,
+    "precision": 0,
+    "recall": null
+   },
+   {
+    "type": "search",
+    "gold": 1,
+    "predicted": 0,
+    "precision": null,
+    "recall": 0
+   }
+  ],
+  "top_confusions": [
+   {
+    "confusion": "detail → other",
+    "n": 7
+   },
+   {
+    "confusion": "home → other",
+    "n": 6
+   },
+   {
+    "confusion": "editor → other",
+    "n": 2
+   },
+   {
+    "confusion": "search → other",
+    "n": 1
+   },
+   {
+    "confusion": "home → calendar",
+    "n": 1
+   },
+   {
+    "confusion": "map → other",
+    "n": 1
+   },
+   {
+    "confusion": "list → chat",
+    "n": 1
+   },
+   {
+    "confusion": "list → paywall",
+    "n": 1
+   },
+   {
+    "confusion": "chat → other",
+    "n": 1
+   },
+   {
+    "confusion": "list → other",
+    "n": 1
+   },
+   {
+    "confusion": "home → chat",
+    "n": 1
+   },
+   {
+    "confusion": "list → detail",
+    "n": 1
+   }
+  ]
+ },
+ "elevation": {
+  "n": 36,
+  "accuracy": 0.361,
+  "per_type": [
+   {
+    "type": "border",
+    "gold": 6,
+    "predicted": 1,
+    "precision": 1,
+    "recall": 0.17
+   },
+   {
+    "type": "flat",
+    "gold": 12,
+    "predicted": 15,
+    "precision": 0.4,
+    "recall": 0.5
+   },
+   {
+    "type": "none",
+    "gold": 14,
+    "predicted": 7,
+    "precision": 0.43,
+    "recall": 0.21
+   },
+   {
+    "type": "shadow",
+    "gold": 4,
+    "predicted": 13,
+    "precision": 0.23,
+    "recall": 0.75
+   }
+  ],
+  "top_confusions": [
+   {
+    "confusion": "none → flat",
+    "n": 7
+   },
+   {
+    "confusion": "none → shadow",
+    "n": 4
+   },
+   {
+    "confusion": "border → shadow",
+    "n": 3
+   },
+   {
+    "confusion": "flat → none",
+    "n": 3
+   },
+   {
+    "confusion": "flat → shadow",
+    "n": 3
+   },
+   {
+    "confusion": "shadow → flat",
+    "n": 1
+   },
+   {
+    "confusion": "border → flat",
+    "n": 1
+   },
+   {
+    "confusion": "border → none",
+    "n": 1
+   }
+  ]
+ }
+}

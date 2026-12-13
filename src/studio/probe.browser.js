@@ -130,13 +130,44 @@
   const missingFonts = (opts.fonts || []).filter((f) => usedFirst.has(f) && !loaded.has(f));
 
   // 5) objetivos táctiles chicos (solo móvil/tablet): < 32 px es difícil de tocar
+  // texto por debajo del mínimo de la plataforma (iOS: 11 pt según la HIG)
+  function tinyText() {
+    if (!opts.minText) return [];
+    const out = [];
+    for (const el of document.querySelectorAll("body *")) {
+      if (out.length >= 8) break;
+      const own = Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
+      if (!own || !visible(el)) continue;
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      if (fs < opts.minText - 0.01) out.push(Object.assign(desc(el), { size: fs }));
+    }
+    return out;
+  }
+
+  // barra de pestañas de iOS: una franja fija pegada abajo, casi de todo el ancho, con sus botones.
+  // Más de 5 en iPhone: la quinta se vuelve «More» (HIG, Tab bars; UITabBarController).
+  function tabBar() {
+    if (!opts.minText) return null;
+    const vh = innerHeight, vw = innerWidth;
+    for (const el of document.querySelectorAll("body *")) {
+      const cs = getComputedStyle(el);
+      if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < vh - 4 || r.height > 140 || r.width < vw * 0.8 || !visible(el)) continue;
+      const items = Array.from(el.querySelectorAll("a, button, [role=tab]")).filter((x) => visible(x) && !x.parentElement.closest("a, button, [role=tab]"));
+      if (items.length >= 2) return Object.assign(desc(el), { items: items.length });
+    }
+    return null;
+  }
+
   const smallTargets = [];
   if (opts.touch) {
     for (const el of document.querySelectorAll("a[href], button, [role=button], input, select, textarea")) {
       if (!visible(el)) continue;
       if (el.closest("p, li") && el.tagName === "A") continue; // enlaces dentro de un párrafo
       const r = el.getBoundingClientRect();
-      if (r.width < 32 || r.height < 32) smallTargets.push(desc(el));
+      const min = opts.minTarget || 32;
+      if (r.width < min || r.height < min) smallTargets.push(desc(el));
       if (smallTargets.length >= 8) break;
     }
   }
@@ -188,7 +219,8 @@
     height: Math.max(doc.scrollHeight, document.body.scrollHeight),
     tailwind,
     empty: !document.body.innerText.trim() && !document.images.length && !document.querySelector("svg"),
-    issues: { overflow, brokenImages, lowContrast: lowContrast.slice(0, 10), missingFonts, smallTargets, overlaps },
+    issues: { overflow, brokenImages, lowContrast: lowContrast.slice(0, 10), missingFonts, smallTargets, overlaps, tinyText: tinyText(), tabBar: tabBar() },
+    minTarget: opts.minTarget || 32,
     targets,
   };
 }

@@ -6,6 +6,7 @@
 import type { Dna } from "../types.js";
 import { contrastRatio, parseColor, toHex, tonalScale } from "../analysis/color.js";
 import { fontAvailability } from "../analysis/fonts.js";
+import { iosCss, iosGuide } from "./ios-system.js";
 
 export const COLOR_ROLES = ["background", "surface", "foreground", "muted", "primary", "on-primary", "secondary", "border"] as const;
 export type ColorRole = (typeof COLOR_ROLES)[number];
@@ -22,6 +23,8 @@ export interface BoardTheme {
   source?: { ref_id: string; name: string; url: string };
   /** Ajustes que hizo Matiz para que el tema se lea (con el motivo). Nunca en silencio. */
   adjusted?: string[];
+  /** ios = el tablero usa la escala Dynamic Type y las reglas de la HIG en check_screen */
+  platform?: "ios";
 }
 
 export interface ThemeInput {
@@ -241,6 +244,8 @@ export function themeCss(t: BoardTheme): string {
     `  --radius-brand: ${t.radius}px;`,
     `  --container-content: ${t.contentWidth}px;`,
     "}",
+    ...(t.platform === "ios" ? [iosCss()] : []),
+    ":root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }",
     "@layer base {",
     `  html { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); color-scheme: ${t.scheme}; -webkit-font-smoothing: antialiased; }`,
     "  h1, h2, h3, h4 { font-family: var(--font-heading); }",
@@ -288,6 +293,7 @@ export function classGuide(t: BoardTheme) {
     radius: `rounded-brand = ${t.radius}px`,
     container: `max-w-content = ${t.contentWidth}px (centrado: mx-auto px-6)`,
     contrast: contrastNotes(t),
+    ios: t.platform === "ios" ? iosGuide() : undefined,
     rule: "Usa SOLO estos colores (y sus variantes /opacidad). Los grises por defecto de Tailwind (gray-500, slate-…) se marcan como fuera del sistema en check_screen.",
   };
 }

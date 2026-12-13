@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { captureSite, discoverPages } from "./capture/capture.js";
 import { HOME, allSites, getSite, homeSites, siteIdFromUrl } from "./db.js";
+import { curatedIndustry } from "./analysis/industry.js";
 
 export const BUNDLED_SEED = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "seed-sites.json");
 
@@ -34,7 +35,7 @@ export async function seed(o: SeedOptions = {}) {
   if (o.imagesOnly) {
     sites = allSites()
       .filter((s) => !s.shots.heroThumb)
-      .map((s) => ({ url: s.url, tags: s.tags, industry: s.tags.includes("curated") ? s.industry : undefined, name: s.name }));
+      .map((s) => ({ url: s.url, tags: s.tags, industry: curatedIndustry(s), name: s.name }));
   } else {
     sites = JSON.parse(readFileSync(o.file ?? BUNDLED_SEED, "utf8")).sites;
     if (o.only) sites = sites.filter((s) => s.industry?.includes(o.only!) || s.tags?.includes(o.only!));
@@ -48,7 +49,7 @@ export async function seed(o: SeedOptions = {}) {
     const have = new Set(allSites().map((s) => s.id));
     jobs = [];
     if (o.mobile)
-      for (const h of homes) if (!have.has(`${h.id}@m`)) jobs.push({ url: h.url, tags: h.tags, name: h.name, industry: h.tags.includes("curated") ? h.industry : undefined, viewport: "mobile" });
+      for (const h of homes) if (!have.has(`${h.id}@m`)) jobs.push({ url: h.url, tags: h.tags, name: h.name, industry: curatedIndustry(h), viewport: "mobile" });
     if (o.pages) {
       log(`Buscando páginas internas en ${homes.length} portadas…`);
       const queue = [...homes];
@@ -60,7 +61,7 @@ export async function seed(o: SeedOptions = {}) {
             try {
               for (const p of await discoverPages(h.url, o.maxPages ?? 6))
                 if (!have.has(siteIdFromUrl(p.url)))
-                  found.push({ url: p.url, page: p.type, name: h.name, tags: h.tags, industry: h.tags.includes("curated") ? h.industry : undefined });
+                  found.push({ url: p.url, page: p.type, name: h.name, tags: h.tags, industry: curatedIndustry(h) });
             } catch (e) {
               log(`✗ ${h.url} (descubrir): ${(e as Error).message.split("\n")[0]}`);
             }

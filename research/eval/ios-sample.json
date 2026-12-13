@@ -1,0 +1,578 @@
+[
+ {
+  "ref_id": "app:airbnb#3",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:airbnb#5",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:n26#2",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:n26#7",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:ynab#6",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:ynab#7",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:hopper#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:hopper#3",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:clear#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:clear#1",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:uber#2",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:uber#1",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:todoist#6",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:todoist#5",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:fantastical-calendar#6",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:fantastical-calendar#1",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:notion#6",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:notion#1",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:flo-cycle-period-tracker#5",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:flo-cycle-period-tracker#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:flighty#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:flighty#3",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:finch#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:finch#6",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:uala#2",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:uala#1",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:mercury#2",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:mercury#7",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:robinhood#1",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:robinhood#5",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:copilot#3",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:copilot#2",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:linear-mobile#3",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:linear-mobile#5",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:wanderlog#6",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:wanderlog#7",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:stoic-journal-mental-health#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:stoic-journal-mental-health#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:revolut#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:revolut#2",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:tiimo#1",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:tiimo#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:notion-calendar#1",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:notion-calendar#3",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:citymapper#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:citymapper#6",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:didi-rider#5",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:didi-rider#6",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:cash-app#2",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:cash-app#3",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:ladder-strength-training-plans#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:ladder-strength-training-plans#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:amie#2",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:amie#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:coinbase#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:coinbase#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:slack#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:slack#3",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:venmo#2",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:venmo#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:monzo-bank#2",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:monzo-bank#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:timepage#5",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:timepage#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:day-one#3",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:day-one#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:zero#1",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:zero#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:sleep-cycle#1",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:sleep-cycle#6",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:goodnotes#4",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:goodnotes#3",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:nu#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:nu#6",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:nequi-colombia#1",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:nequi-colombia#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:tripsy#2",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:tripsy#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:gentler-streak-workout-tracker#5",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:gentler-streak-workout-tracker#0",
+  "set": "ajuste"
+ },
+ {
+  "ref_id": "app:opal#5",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:opal#1",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:craft#5",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:craft#6",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:drafts#2",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:drafts#3",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:whoop#7",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:whoop#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:chime#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:chime#1",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:strava#3",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:strava#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:fabulous#1",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:fabulous#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:spark-mail#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:spark-mail#2",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:klar#2",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:klar#6",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:zoom-workplace#4",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:zoom-workplace#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:lyft#4",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:lyft#2",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:google-maps#7",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:google-maps#3",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:ticktick-to-do-list-calendar#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:ticktick-to-do-list-calendar#4",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:bear-markdown-notes-journal#6",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:bear-markdown-notes-journal#2",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:headspace#1",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:headspace#3",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:structured#7",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:structured#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:calm#3",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:calm#2",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:bevel#1",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:bevel#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:cardhop-contacts#1",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:cardhop-contacts#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:wise#3",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:wise#2",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:obsidian#1",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:obsidian#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:rocket-money#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:rocket-money#6",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:raycast#5",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:raycast#2",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:water-tracker-waterllama#5",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:water-tracker-waterllama#2",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:booking-com#4",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:booking-com#1",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:myfitnesspal#1",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:myfitnesspal#4",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:mercado-pago#3",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:mercado-pago#6",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:things-3#3",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:things-3#2",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:bolt#4",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:bolt#1",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:nike-run-club#4",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:nike-run-club#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:balance#7",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:balance#3",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:oura#0",
+  "set": "holdout"
+ },
+ {
+  "ref_id": "app:oura#7",
+  "set": "holdout"
+ }
+]

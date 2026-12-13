@@ -7,6 +7,7 @@ export const VIEWPORTS = {
   desktop: { width: 1440, height: 900, mobile: false, scale: 1 },
   tablet: { width: 834, height: 1112, mobile: true, scale: 2 },
   mobile: { width: 390, height: 844, mobile: true, scale: 2 },
+  ios: { width: 393, height: 852, mobile: true, scale: 2 },
 } as const;
 export type ViewportName = keyof typeof VIEWPORTS;
 

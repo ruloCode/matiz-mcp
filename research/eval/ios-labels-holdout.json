@@ -1,0 +1,386 @@
+[
+ {
+  "ref_id": "app:opal#5",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:opal#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:craft#5",
+  "framing": "framed",
+  "type": "calendar",
+  "elevation": "border"
+ },
+ {
+  "ref_id": "app:craft#6",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:drafts#2",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:drafts#3",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:whoop#7",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:whoop#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:chime#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:chime#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:strava#3",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:strava#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:fabulous#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:fabulous#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:spark-mail#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:spark-mail#2",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:klar#2",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:klar#6",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:zoom-workplace#4",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:zoom-workplace#0",
+  "framing": "framed",
+  "type": "home",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:lyft#4",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:lyft#2",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:google-maps#7",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:google-maps#3",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:ticktick-to-do-list-calendar#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:ticktick-to-do-list-calendar#4",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:bear-markdown-notes-journal#6",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "border"
+ },
+ {
+  "ref_id": "app:bear-markdown-notes-journal#2",
+  "framing": "framed",
+  "type": "editor",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:headspace#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:headspace#3",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:structured#7",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:structured#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:calm#3",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:calm#2",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:bevel#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:bevel#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:cardhop-contacts#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:cardhop-contacts#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:wise#3",
+  "framing": "framed",
+  "type": "list",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:wise#2",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:obsidian#1",
+  "framing": "raw",
+  "type": "detail",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:obsidian#0",
+  "framing": "raw",
+  "type": "detail",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:rocket-money#0",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "shadow"
+ },
+ {
+  "ref_id": "app:rocket-money#6",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "shadow"
+ },
+ {
+  "ref_id": "app:raycast#5",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:raycast#2",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:water-tracker-waterllama#5",
+  "framing": "framed",
+  "type": "other",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:water-tracker-waterllama#2",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:booking-com#4",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:booking-com#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:myfitnesspal#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:myfitnesspal#4",
+  "framing": "framed",
+  "type": "home",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:mercado-pago#3",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:mercado-pago#6",
+  "framing": "framed",
+  "type": "other",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:things-3#3",
+  "framing": "framed",
+  "type": "editor",
+  "elevation": "shadow"
+ },
+ {
+  "ref_id": "app:things-3#2",
+  "framing": "framed",
+  "type": "list",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:bolt#4",
+  "framing": "framed",
+  "type": "list",
+  "elevation": null
+ },
+ {
+  "ref_id": "app:bolt#1",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:nike-run-club#4",
+  "framing": "framed",
+  "type": "detail",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:nike-run-club#0",
+  "framing": "promo",
+  "type": null,
+  "elevation": null
+ },
+ {
+  "ref_id": "app:balance#7",
+  "framing": "framed",
+  "type": "other",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:balance#3",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "flat"
+ },
+ {
+  "ref_id": "app:oura#0",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "none"
+ },
+ {
+  "ref_id": "app:oura#7",
+  "framing": "framed",
+  "type": "home",
+  "elevation": "flat"
+ }
+]

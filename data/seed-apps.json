@@ -1,0 +1,920 @@
+[
+ {
+  "name": "Things 3",
+  "store_id": 904237743,
+  "developer": "Cultured Code GmbH & Co. KG",
+  "category": "productivity"
+ },
+ {
+  "name": "Todoist",
+  "store_id": 572688855,
+  "developer": "Todoist Inc.",
+  "category": "productivity"
+ },
+ {
+  "name": "Notion",
+  "store_id": 1232780281,
+  "developer": "Notion Labs, Incorporated",
+  "category": "productivity"
+ },
+ {
+  "name": "Linear",
+  "store_id": 1645587184,
+  "developer": "Linear",
+  "category": "productivity"
+ },
+ {
+  "name": "Craft",
+  "store_id": 1487937127,
+  "developer": "Craft Docs Limited",
+  "category": "productivity"
+ },
+ {
+  "name": "Bear",
+  "store_id": 1016366447,
+  "developer": "Shiny Frog Ltd.",
+  "category": "productivity"
+ },
+ {
+  "name": "Fantastical",
+  "store_id": 718043190,
+  "developer": "Flexibits Inc.",
+  "category": "productivity"
+ },
+ {
+  "name": "Structured",
+  "store_id": 1499198946,
+  "developer": "unorderly GmbH",
+  "category": "productivity"
+ },
+ {
+  "name": "TickTick",
+  "store_id": 626144601,
+  "developer": "Appest Limited",
+  "category": "productivity"
+ },
+ {
+  "name": "Spark Mail",
+  "store_id": 997102246,
+  "developer": "Readdle Technologies Limited",
+  "category": "productivity"
+ },
+ {
+  "name": "Drafts",
+  "store_id": 1236254471,
+  "developer": "Agile Tortoise",
+  "category": "productivity"
+ },
+ {
+  "name": "Obsidian",
+  "store_id": 1557175442,
+  "developer": "Dynalist Inc.",
+  "category": "productivity"
+ },
+ {
+  "name": "Day One",
+  "store_id": 1044867788,
+  "developer": "Bloom Built Inc",
+  "category": "productivity"
+ },
+ {
+  "name": "GoodNotes",
+  "store_id": 1444383602,
+  "developer": "Goodnotes Limited",
+  "category": "productivity"
+ },
+ {
+  "name": "Raycast",
+  "store_id": 6503428327,
+  "developer": "Raycast Technologies",
+  "category": "productivity"
+ },
+ {
+  "name": "Notion Calendar",
+  "store_id": 1607562761,
+  "developer": "Notion Labs, Incorporated",
+  "category": "productivity"
+ },
+ {
+  "name": "Amie",
+  "store_id": 1548277133,
+  "developer": "Amie GmbH",
+  "category": "productivity"
+ },
+ {
+  "name": "Tiimo",
+  "store_id": 1480220328,
+  "developer": "tiimo",
+  "category": "productivity"
+ },
+ {
+  "name": "Clear Todos",
+  "store_id": 493136154,
+  "developer": "Impending",
+  "category": "productivity"
+ },
+ {
+  "name": "Slack",
+  "store_id": 618783545,
+  "developer": "Slack Technologies, Inc.",
+  "category": "productivity"
+ },
+ {
+  "name": "Zoom Workplace",
+  "store_id": 546505307,
+  "developer": "Zoom Communications, Inc.",
+  "category": "productivity"
+ },
+ {
+  "name": "Cardhop",
+  "store_id": 1448744070,
+  "developer": "Flexibits Inc.",
+  "category": "productivity"
+ },
+ {
+  "name": "Timepage",
+  "store_id": 989178902,
+  "developer": "Bonobo",
+  "category": "productivity"
+ },
+ {
+  "name": "Revolut",
+  "store_id": 932493382,
+  "developer": "Revolut Ltd",
+  "category": "finance"
+ },
+ {
+  "name": "Monzo",
+  "store_id": 1052238659,
+  "developer": "Monzo Bank Limited",
+  "category": "finance"
+ },
+ {
+  "name": "Wise",
+  "store_id": 612261027,
+  "developer": "Wise Payments Ltd",
+  "category": "finance"
+ },
+ {
+  "name": "Cash App",
+  "store_id": 711923939,
+  "developer": "Block, Inc.",
+  "category": "finance"
+ },
+ {
+  "name": "Robinhood",
+  "store_id": 938003185,
+  "developer": "Robinhood Markets, Inc.",
+  "category": "finance"
+ },
+ {
+  "name": "Copilot Money",
+  "store_id": 1447330651,
+  "developer": "Copilot Money, Inc.",
+  "category": "finance"
+ },
+ {
+  "name": "YNAB",
+  "store_id": 1010865877,
+  "developer": "You Need A Budget LLC",
+  "category": "finance"
+ },
+ {
+  "name": "Nubank",
+  "store_id": 814456780,
+  "developer": "NU PAGAMENTOS S/A INSTITUICAO DE PAGAMENTO",
+  "category": "finance"
+ },
+ {
+  "name": "N26",
+  "store_id": 956857223,
+  "developer": "N26 SE",
+  "category": "finance"
+ },
+ {
+  "name": "Mercury",
+  "store_id": 1491984028,
+  "developer": "Mercury Technologies, Inc.",
+  "category": "finance"
+ },
+ {
+  "name": "Chime",
+  "store_id": 836215269,
+  "developer": "Chime Financial, Inc.",
+  "category": "finance"
+ },
+ {
+  "name": "Venmo",
+  "store_id": 351727428,
+  "developer": "Venmo",
+  "category": "finance"
+ },
+ {
+  "name": "Coinbase",
+  "store_id": 886427730,
+  "developer": "Coinbase, Inc.",
+  "category": "finance"
+ },
+ {
+  "name": "Rocket Money",
+  "store_id": 1130616675,
+  "developer": "Rocket Money",
+  "category": "finance"
+ },
+ {
+  "name": "Mercado Pago",
+  "store_id": 925436649,
+  "developer": "MercadoLibre",
+  "category": "finance"
+ },
+ {
+  "name": "Nequi",
+  "store_id": 1075378688,
+  "developer": "Nequi S.A. Compañía de Financiamiento",
+  "category": "finance"
+ },
+ {
+  "name": "Ualá",
+  "store_id": 1279808159,
+  "developer": "ALAU TECNOLOGIA S.A.U.",
+  "category": "finance"
+ },
+ {
+  "name": "Klar",
+  "store_id": 1472755899,
+  "developer": "Klar S.A. de CV",
+  "category": "finance"
+ },
+ {
+  "name": "Headspace",
+  "store_id": 493145008,
+  "developer": "Headspace Inc.",
+  "category": "health"
+ },
+ {
+  "name": "Calm",
+  "store_id": 571800810,
+  "developer": "Calm.com",
+  "category": "health"
+ },
+ {
+  "name": "Strava",
+  "store_id": 426826309,
+  "developer": "Strava, Inc.",
+  "category": "health"
+ },
+ {
+  "name": "Nike Run Club",
+  "store_id": 387771637,
+  "developer": "Nike, Inc",
+  "category": "health"
+ },
+ {
+  "name": "Oura",
+  "store_id": 1043837948,
+  "developer": "Oura Health Oy",
+  "category": "health"
+ },
+ {
+  "name": "WHOOP",
+  "store_id": 933944389,
+  "developer": "WHOOP",
+  "category": "health"
+ },
+ {
+  "name": "Gentler Streak",
+  "store_id": 1576857102,
+  "developer": "Gentler Stories LLC",
+  "category": "health"
+ },
+ {
+  "name": "Bevel",
+  "store_id": 6456176249,
+  "developer": "Finerpoint, Inc",
+  "category": "health"
+ },
+ {
+  "name": "Ladder",
+  "store_id": 1502936453,
+  "developer": "Ladder Technologies, Inc.",
+  "category": "health"
+ },
+ {
+  "name": "Flo",
+  "store_id": 1038369065,
+  "developer": "FLO HEALTH UK LIMITED",
+  "category": "health"
+ },
+ {
+  "name": "MyFitnessPal",
+  "store_id": 341232718,
+  "developer": "MyFitnessPal, Inc.",
+  "category": "health"
+ },
+ {
+  "name": "Zero Fasting",
+  "store_id": 1168348542,
+  "developer": "Zero Longevity Science, Inc.",
+  "category": "health"
+ },
+ {
+  "name": "Opal",
+  "store_id": 1497465230,
+  "developer": "Opal OS",
+  "category": "health"
+ },
+ {
+  "name": "Balance",
+  "store_id": 1361356590,
+  "developer": "The Mind Company",
+  "category": "health"
+ },
+ {
+  "name": "Finch",
+  "store_id": 1528595748,
+  "developer": "Finch Care Public Benefit Corporation",
+  "category": "health"
+ },
+ {
+  "name": "Sleep Cycle",
+  "store_id": 320606217,
+  "developer": "Sleep Cycle AB",
+  "category": "health"
+ },
+ {
+  "name": "Fabulous",
+  "store_id": 1203637303,
+  "developer": "Fabulous",
+  "category": "health"
+ },
+ {
+  "name": "Waterllama",
+  "store_id": 1454778585,
+  "developer": "Llama Luna Apps",
+  "category": "health"
+ },
+ {
+  "name": "Stoic",
+  "store_id": 1312926037,
+  "developer": "Stoic app inc.",
+  "category": "health"
+ },
+ {
+  "name": "Airbnb",
+  "store_id": 401626263,
+  "developer": "Airbnb, Inc.",
+  "category": "travel"
+ },
+ {
+  "name": "Flighty",
+  "store_id": 1358823008,
+  "developer": "Flighty LLC",
+  "category": "travel"
+ },
+ {
+  "name": "Booking.com",
+  "store_id": 367003839,
+  "developer": "Booking.com",
+  "category": "travel"
+ },
+ {
+  "name": "Hopper",
+  "store_id": 904052407,
+  "developer": "Hopper",
+  "category": "travel"
+ },
+ {
+  "name": "Citymapper",
+  "store_id": 469463298,
+  "developer": "Citymapper Limited",
+  "category": "travel"
+ },
+ {
+  "name": "Uber",
+  "store_id": 368677368,
+  "developer": "Uber Technologies, Inc.",
+  "category": "travel"
+ },
+ {
+  "name": "Lyft",
+  "store_id": 529379082,
+  "developer": "Lyft, Inc.",
+  "category": "travel"
+ },
+ {
+  "name": "Tripsy",
+  "store_id": 1429967544,
+  "developer": "Tripsy LLC",
+  "category": "travel"
+ },
+ {
+  "name": "Wanderlog",
+  "store_id": 1476732439,
+  "developer": "Vacation and Travel Planner App LLC",
+  "category": "travel"
+ },
+ {
+  "name": "Bolt",
+  "store_id": 675033630,
+  "developer": "BOLT TECHNOLOGY OU",
+  "category": "travel"
+ },
+ {
+  "name": "DiDi",
+  "store_id": 1362398401,
+  "developer": "DiDi",
+  "category": "travel"
+ },
+ {
+  "name": "Google Maps",
+  "store_id": 585027354,
+  "developer": "Google",
+  "category": "travel"
+ },
+ {
+  "name": "DoorDash: Food, Grocery, More",
+  "store_id": 719972451,
+  "developer": "DoorDash, Inc.",
+  "category": "food"
+ },
+ {
+  "name": "Uber Eats: Food & Groceries",
+  "store_id": 1058959277,
+  "developer": "Uber Technologies, Inc.",
+  "category": "food"
+ },
+ {
+  "name": "Rappi: Food, delivery & more",
+  "store_id": 984044296,
+  "developer": "Rappi",
+  "category": "food"
+ },
+ {
+  "name": "Instacart: Groceries & Food",
+  "store_id": 545599256,
+  "developer": "Maplebear Inc",
+  "category": "food"
+ },
+ {
+  "name": "Starbucks",
+  "store_id": 331177714,
+  "developer": "Starbucks Coffee Company",
+  "category": "food"
+ },
+ {
+  "name": "sweetgreen",
+  "store_id": 594329490,
+  "developer": "sweetgreen",
+  "category": "food"
+ },
+ {
+  "name": "Mela - Recipe Manager",
+  "store_id": 1548466041,
+  "developer": "Silvio Rizzi",
+  "category": "food"
+ },
+ {
+  "name": "Paprika Recipe Manager 4",
+  "store_id": 1303222868,
+  "developer": "Hindsight Labs LLC",
+  "category": "food"
+ },
+ {
+  "name": "Too Good To Go: End Food Waste",
+  "store_id": 1060683933,
+  "developer": "Too Good To Go",
+  "category": "food"
+ },
+ {
+  "name": "Shop: Track, Pay, Discover",
+  "store_id": 1223471316,
+  "developer": "Shopify Inc.",
+  "category": "shopping"
+ },
+ {
+  "name": "Depop - Buy & Sell Clothes",
+  "store_id": 518684914,
+  "developer": "Depop Ltd",
+  "category": "shopping"
+ },
+ {
+  "name": "Vinted: Pre-loved marketplace",
+  "store_id": 632064380,
+  "developer": "Vinted Limited",
+  "category": "shopping"
+ },
+ {
+  "name": "Mercado Libre: Compras Online",
+  "store_id": 463624852,
+  "developer": "MercadoLibre",
+  "category": "shopping"
+ },
+ {
+  "name": "SSENSE: Shop Designer Fashion",
+  "store_id": 1418754101,
+  "developer": "SSENSE",
+  "category": "shopping"
+ },
+ {
+  "name": "Nike: Engineered for Athletes",
+  "store_id": 1095459556,
+  "developer": "Nike, Inc",
+  "category": "shopping"
+ },
+ {
+  "name": "Grailed – Buy & Sell Fashion",
+  "store_id": 1061302787,
+  "developer": "Grailed, Inc",
+  "category": "shopping"
+ },
+ {
+  "name": "Amazon Shopping",
+  "store_id": 297606951,
+  "developer": "AMZN Mobile LLC",
+  "category": "shopping"
+ },
+ {
+  "name": "Etsy: Shop from Real People",
+  "store_id": 477128284,
+  "developer": "Etsy, Inc.",
+  "category": "shopping"
+ },
+ {
+  "name": "ZARA",
+  "store_id": 547951480,
+  "developer": "Industria de Diseno Textil, S.A.",
+  "category": "shopping"
+ },
+ {
+  "name": "Instagram",
+  "store_id": 389801252,
+  "developer": "Instagram, Inc.",
+  "category": "social"
+ },
+ {
+  "name": "Threads",
+  "store_id": 6446901002,
+  "developer": "Instagram, Inc.",
+  "category": "social"
+ },
+ {
+  "name": "Pinterest",
+  "store_id": 429047995,
+  "developer": "Pinterest, Inc.",
+  "category": "social"
+ },
+ {
+  "name": "BeReal: Photos & Friends Daily",
+  "store_id": 1459645446,
+  "developer": "BeReal",
+  "category": "social"
+ },
+ {
+  "name": "Retro — Photos with Friends",
+  "store_id": 6443709020,
+  "developer": "Lone Palm Labs, Inc.",
+  "category": "social"
+ },
+ {
+  "name": "Partiful: Party Invite Maker",
+  "store_id": 1662982304,
+  "developer": "Partiful",
+  "category": "social"
+ },
+ {
+  "name": "Discord - Talk, Play, Hang Out",
+  "store_id": 985746746,
+  "developer": "Discord Inc.",
+  "category": "social"
+ },
+ {
+  "name": "Telegram Messenger",
+  "store_id": 686449807,
+  "developer": "Telegram FZ-LLC",
+  "category": "social"
+ },
+ {
+  "name": "Signal - Private Messenger",
+  "store_id": 874139669,
+  "developer": "Signal Messenger, LLC",
+  "category": "social"
+ },
+ {
+  "name": "Locket Widget",
+  "store_id": 1600525061,
+  "developer": "Locket Labs, Inc.",
+  "category": "social"
+ },
+ {
+  "name": "Bluesky Social",
+  "store_id": 6444370199,
+  "developer": "Bluesky PBLLC",
+  "category": "social"
+ },
+ {
+  "name": "Reddit",
+  "store_id": 1064216828,
+  "developer": "REDDIT, INC.",
+  "category": "social"
+ },
+ {
+  "name": "Tumblr: Social Media & Art",
+  "store_id": 305343404,
+  "developer": "Tumblr, Inc.",
+  "category": "social"
+ },
+ {
+  "name": "LinkedIn: Community & Network",
+  "store_id": 288429040,
+  "developer": "LinkedIn Corporation",
+  "category": "social"
+ },
+ {
+  "name": "Spotify: Music and Podcasts",
+  "store_id": 324684580,
+  "developer": "Spotify",
+  "category": "media"
+ },
+ {
+  "name": "SoundCloud: Discover New Music",
+  "store_id": 336353151,
+  "developer": "SoundCloud Global Limited & Co KG",
+  "category": "media"
+ },
+ {
+  "name": "Pocket Casts: Podcast Player",
+  "store_id": 414834813,
+  "developer": "Automattic",
+  "category": "media"
+ },
+ {
+  "name": "Letterboxd",
+  "store_id": 1054271011,
+  "developer": "Letterboxd",
+  "category": "media"
+ },
+ {
+  "name": "Netflix",
+  "store_id": 363590051,
+  "developer": "Netflix, Inc.",
+  "category": "media"
+ },
+ {
+  "name": "Audible: Audiobooks & Podcasts",
+  "store_id": 379693831,
+  "developer": "Audible, Inc.",
+  "category": "media"
+ },
+ {
+  "name": "Amazon Kindle: Reading App",
+  "store_id": 302584613,
+  "developer": "AMZN Mobile LLC",
+  "category": "media"
+ },
+ {
+  "name": "Readwise Reader",
+  "store_id": 1567599761,
+  "developer": "Readwise, Inc",
+  "category": "media"
+ },
+ {
+  "name": "Matter: Reading App",
+  "store_id": 1501592184,
+  "developer": "Dig Wells, Inc.",
+  "category": "media"
+ },
+ {
+  "name": "Medium: Read & Write Stories",
+  "store_id": 828256236,
+  "developer": "A Medium Corporation",
+  "category": "media"
+ },
+ {
+  "name": "Shazam: Find Music & Concerts",
+  "store_id": 284993459,
+  "developer": "Apple",
+  "category": "media"
+ },
+ {
+  "name": "Duolingo: Learn Languages",
+  "store_id": 570060128,
+  "developer": "Duolingo",
+  "category": "education"
+ },
+ {
+  "name": "Babbel - Language Learning",
+  "store_id": 829587759,
+  "developer": "Babbel GmbH",
+  "category": "education"
+ },
+ {
+  "name": "Brilliant: Learn Math & Coding",
+  "store_id": 913335252,
+  "developer": "Brilliant.org",
+  "category": "education"
+ },
+ {
+  "name": "Khan Academy",
+  "store_id": 469863705,
+  "developer": "Khan Academy",
+  "category": "education"
+ },
+ {
+  "name": "Speak: Language Learning",
+  "store_id": 1286609883,
+  "developer": "Speakeasy Labs",
+  "category": "education"
+ },
+ {
+  "name": "Elevate - Brain Training Games",
+  "store_id": 875063456,
+  "developer": "The Mind Company",
+  "category": "education"
+ },
+ {
+  "name": "Quizlet: More than Flashcards",
+  "store_id": 546473125,
+  "developer": "Quizlet Inc",
+  "category": "education"
+ },
+ {
+  "name": "Photomath",
+  "store_id": 919087726,
+  "developer": "Google",
+  "category": "education"
+ },
+ {
+  "name": "Mimo: Learn Python Coding & AI",
+  "store_id": 1133960732,
+  "developer": "Mimo GmbH",
+  "category": "education"
+ },
+ {
+  "name": "Blinkist: Book Summaries Daily",
+  "store_id": 568839295,
+  "developer": "Blinks Labs",
+  "category": "education"
+ },
+ {
+  "name": "Busuu: Language Learning App",
+  "store_id": 379968583,
+  "developer": "Busuu Limited",
+  "category": "education"
+ },
+ {
+  "name": "Halide Mark III - Pro Camera",
+  "store_id": 885697368,
+  "developer": "Lux Optics Incorporated",
+  "category": "creative"
+ },
+ {
+  "name": "Darkroom: Photo & Video Editor",
+  "store_id": 953286746,
+  "developer": "Bergen Co.",
+  "category": "creative"
+ },
+ {
+  "name": "VSCO: Photo & Video Editor",
+  "store_id": 588013838,
+  "developer": "Visual Supply Company",
+  "category": "creative"
+ },
+ {
+  "name": "Lightroom Photo Editor & Video",
+  "store_id": 878783582,
+  "developer": "Adobe Inc.",
+  "category": "creative"
+ },
+ {
+  "name": "Procreate Pocket",
+  "store_id": 916366645,
+  "developer": "Savage Interactive Pty Ltd",
+  "category": "creative"
+ },
+ {
+  "name": "Unfold: Reels & Story Maker",
+  "store_id": 1247275033,
+  "developer": "Squarespace, Inc.",
+  "category": "creative"
+ },
+ {
+  "name": "CapCut: Video & Photo Editor",
+  "store_id": 1500855883,
+  "developer": "Bytedance Pte. Ltd",
+  "category": "creative"
+ },
+ {
+  "name": "Canva: AI Video & Photo Editor",
+  "store_id": 897446215,
+  "developer": "Canva",
+  "category": "creative"
+ },
+ {
+  "name": "Figma",
+  "store_id": 1152747299,
+  "developer": "Figma Inc.",
+  "category": "creative"
+ },
+ {
+  "name": "Spectre Camera",
+  "store_id": 1450074595,
+  "developer": "Lux Optics Incorporated",
+  "category": "creative"
+ },
+ {
+  "name": "CARROT Weather: Alerts & Radar",
+  "store_id": 961390574,
+  "developer": "Grailr LLC",
+  "category": "utilities"
+ },
+ {
+  "name": "Mercury Weather",
+  "store_id": 1621800675,
+  "developer": "Triple Glazed Studios LLC",
+  "category": "utilities"
+ },
+ {
+  "name": "1Password: Password Manager",
+  "store_id": 1511601750,
+  "developer": "AgileBits Inc.",
+  "category": "utilities"
+ },
+ {
+  "name": "Arc Search — Find it, Faster",
+  "store_id": 6472513080,
+  "developer": "The Browser Company of New York Inc.",
+  "category": "utilities"
+ },
+ {
+  "name": "Perplexity: AI Agent & Search",
+  "store_id": 1668000334,
+  "developer": "Perplexity AI, Inc.",
+  "category": "utilities"
+ },
+ {
+  "name": "ChatGPT",
+  "store_id": 6448311069,
+  "developer": "OpenAI OpCo, LLC",
+  "category": "utilities"
+ },
+ {
+  "name": "Claude by Anthropic",
+  "store_id": 6473753684,
+  "developer": "Anthropic PBC",
+  "category": "utilities"
+ },
+ {
+  "name": "Google Gemini",
+  "store_id": 6477489729,
+  "developer": "Google",
+  "category": "utilities"
+ },
+ {
+  "name": "Bitwarden Password Manager",
+  "store_id": 1137397744,
+  "developer": "Bitwarden Inc",
+  "category": "utilities"
+ },
+ {
+  "name": "Proton VPN: Fast & Secure",
+  "store_id": 1437005085,
+  "developer": "Proton AG",
+  "category": "utilities"
+ },
+ {
+  "name": "Shortcuts",
+  "store_id": 1462947752,
+  "developer": "Apple",
+  "category": "utilities"
+ },
+ {
+  "name": "Weather Up + AccuWeather Data",
+  "store_id": 1196015787,
+  "developer": "Contrast",
+  "category": "utilities"
+ },
+ {
+  "name": "GitHub",
+  "store_id": 1477376905,
+  "developer": "GitHub",
+  "category": "dev"
+ },
+ {
+  "name": "Git client - Working Copy",
+  "store_id": 896694807,
+  "developer": "Anders Borum",
+  "category": "dev"
+ },
+ {
+  "name": "Scriptable",
+  "store_id": 1405459188,
+  "developer": "Simon B. Støvring",
+  "category": "dev"
+ },
+ {
+  "name": "Termius - Modern SSH Client",
+  "store_id": 549039908,
+  "developer": "Termius Corporation",
+  "category": "dev"
+ }
+]

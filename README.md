@@ -15,6 +15,8 @@ Además responde preguntas que ninguna galería responde:
 - *¿Mi build se parece a la referencia? ¿Qué le falta?* Lo mide sobre tu `localhost`.
 - *¿Qué me gustó en este proyecto?* Guarda una memoria de gusto que reordena las búsquedas.
 
+También tiene **apps de iOS**: pantallas reales de la App Store, medidas igual que los sitios (paleta con rol, si la pantalla es limpia, el radio) y clasificadas por tipo (paywall, onboarding, ajustes, lista…). Así el agente puede pedir *«ajustes de iOS oscuros y limpios»* y recibir pantallas que lo cumplen por medida, no por etiqueta. Las sombras de las apps todavía no se publican: el detector no pasó su puerta de exactitud (ver abajo).
+
 Y tiene un **Estudio**: un lienzo tipo Figma donde tu agente diseña las pantallas *antes* de tocar el código del proyecto, con el sistema de una marca medida, y donde tú comentas sobre cualquier elemento. Matiz no diseña ni llama a ningún modelo: diseña el modelo que ya usas, con los datos de Matiz.
 
 El corpus se arma con **sitios públicos que capturas tú** (Playwright) y con **DESIGN.md de repos con licencia MIT**. No copia catálogos de servicios pagos.
@@ -93,30 +95,31 @@ pnpm build:site            # regenera la landing con las cifras reales del corpu
 
 | Tool | Para qué |
 |---|---|
-| `search_references` | Busca sitios o secciones (hero, pricing, faq…) en español o inglés. Trae tokens, secuencia y miniatura. Filtra por tema, industria y gusto del proyecto, con máximo 2 resultados por sitio. |
-| `get_reference` | Todo lo medido de un sitio o sección: paleta con roles, niveles tipográficos, escalas y el porqué de cada sección. |
+| `search_references` | Busca sitios o secciones (hero, pricing, faq…) en español o inglés. Trae tokens, secuencia y miniatura. **Entiende la consulta**: tema, industria y estilo («limpio», «con sombras suaves», «pill», «mucho aire») se aplican y la respuesta dice qué entendió (`understood`). `style` filtra duro por lo medido. Con `platform: "ios"` (o «app de iPhone» en la consulta) busca pantallas de apps por `screen_type`, tema y estilo. Máximo 2 resultados por sitio o app. |
+| `get_reference` | Todo lo medido de un sitio o sección: paleta con roles, niveles tipográficos, escalas y el porqué de cada sección. Con `app:<id>` o `app:<id>#n`, el resumen de una app o una pantalla (enmarcado, tipo y motivo, paleta, radio). |
 | `get_brand_kit` | Todo para replicar una marca: variables CSS que el sitio declara (con su nombre), roles de color con contraste y su variable de origen, escala tipográfica real, fuentes con alternativa libre, logo, botones, tarjeta, input, link, movimiento y qué la hace única frente al corpus. Con el análisis profundo suma cada variante de botón, tarjeta, pill e input con su CSS y su **hover medido en vivo**, la jerarquía h1–h4, la unidad base y el ritmo de secciones, las sombras, las curvas y lo que entra al hacer scroll. Exporta a CSS, Tailwind v4, DTCG o DESIGN.md. Ver [docs/brand-dna.md](docs/brand-dna.md). |
 | `get_section_blueprint` | El esqueleto de una sección (rejilla, columnas, gaps, padding, jerarquía tipográfica, bloques repetidos) + un componente React/Tailwind con las medidas reales. Texto de relleno: toma la estructura, no el copy. |
 | `open_gallery` | Abre la galería local (estilo Mobbin) en el navegador. |
 | `get_design_md` | Exporta el sistema visual como DESIGN.md (spec de `google-labs-code/design.md`) o tokens W3C DTCG. |
-| `find_similar` | Vecinos por ADN de diseño, con el desglose de en qué se parecen. |
+| `find_similar` | Vecinos por ADN de diseño, con el desglose de en qué se parecen. También entre apps de iOS. Acepta `style`. |
 | `get_composition` | Qué secciones aparecen, su frecuencia, su posición típica, el orden típico, las transiciones y las aperturas. |
 | `suggest_type_pairings` | Pares de títulos y texto que se usan de verdad, con tamaños, tracking y los sitios que los usan. |
-| `suggest_palettes` | Paletas reales con roles y la escala 50–950 del acento. |
+| `suggest_palettes` | Paletas reales con roles y la escala 50–950 del acento. `platform: "ios"` da las de apps (lo que se repite entre sus pantallas). Acepta `style`. |
 | `search_design_md` | Busca en los DESIGN.md abiertos indexados. |
 | `capture_site` | Agrega cualquier sitio público al corpus (~10 s). Con `deep: true` hace además el análisis profundo (~20 s más). |
+| `capture_app` | Agrega una app de iPhone desde la App Store (nombre, id o URL): separa pantallas reales de montajes de marketing, mide y clasifica (~10 s; el tipo de pantalla usa el OCR de macOS). |
 | `critique_against_reference` | Mide tu página, incluso en localhost, contra una referencia: contraste WCAG, paleta, tipografía, forma, layout y secciones faltantes. |
 | `remember_taste` / `get_taste` | Memoria de gusto por proyecto: like, dislike y reglas propias. |
-| `corpus_stats` | Qué hay en el corpus. |
+| `corpus_stats` | Qué hay en el corpus: sitios, secciones, apps de iOS y pantallas por tipo. |
 
 **Estudio**
 
 | Tool | Para qué |
 |---|---|
-| `create_board` | Crea o actualiza un tablero con su sistema: marca medida (`base_ref`) y/o tema a mano. Devuelve la guía de clases con contrastes reales y los tratamientos por defecto que hay que decidir. |
+| `create_board` | Crea o actualiza un tablero con su sistema: marca medida (`base_ref`) y/o tema a mano. `base_ref: "ios"` / `"ios-dark"` usa el sistema de Apple (escala Dynamic Type como `text-ios-*`, colores del sistema, 44 pt) y `"app:<id>"` una app medida. Devuelve la guía de clases con contrastes reales y los tratamientos por defecto que hay que decidir. |
 | `draft_wireframe` | La estructura en baja fidelidad, desde la composición medida del corpus o una secuencia a mano. |
 | `pin_reference` | Fija una referencia del corpus en el lienzo, con la nota de qué se toma de ella. |
-| `put_screen` | Dibuja una pantalla (HTML + Tailwind v4) en desktop, tablet o móvil. Devuelve la miniatura y los problemas medidos. Cada llamada = versión nueva; `data-go` une pantallas en un flujo. |
+| `put_screen` | Dibuja una pantalla (HTML + Tailwind v4) en desktop, tablet, móvil o `ios` (393×852; `check_screen` pide 44 pt por objetivo y 11 pt de texto mínimo). Devuelve la miniatura y los problemas medidos. Cada llamada = versión nueva; `data-go` une pantallas en un flujo. |
 | `get_screen` | El HTML de una pantalla (actual o anterior), su historial y sus comentarios abiertos. |
 | `check_screen` | Mide la pantalla contra el sistema del tablero, una referencia del corpus, el mismo HTML a 390 px y 16 señales de plantilla. Puntaje 0–100 con dónde y qué cambiar. |
 | `get_board` | Pantallas, estados que marcó el humano y comentarios con el elemento exacto; vista general en una imagen. |
@@ -144,6 +147,17 @@ URL pública ──Playwright──► extract.browser.js ──► RawPage ─�
 - **Local.** El corpus vive en `~/.matiz` (`MATIZ_HOME`), nunca en el repo.
 - **Cero dependencias nativas.** Usa `node:sqlite` con FTS5, que viene en Node ≥ 22.5.
 
+### Exactitud
+
+Se mide contra etiquetas puestas a ciegas desde la imagen, con un set para ajustar y un holdout que el ajuste nunca vio y que se corre una sola vez.
+
+| Qué | Ajuste | Holdout |
+|---|---|---|
+| Tipo de sección web (`pnpm eval`) | 70 % (160 secciones) | 59,2 % |
+| Enmarcado de capturas de iOS: interfaz, teléfono en montaje o arte (`pnpm eval:ios`) | 85,0 % (80) | 76,6 % (64) |
+| Tipo de pantalla de iOS | 35,9 % | 18,5 % |
+| Elevación de iOS (sombra / borde / plano) | 36 % | 21 %: **no se publica** (la puerta pide 80 %) |
+
 Más detalle en [docs/arquitectura.md](docs/arquitectura.md). El estudio de qué hay en el ecosistema está en [docs/panorama.md](docs/panorama.md), y la ingeniería inversa del contrato de Mobbin en [research/](research/).
 
 ## Scripts
@@ -153,6 +167,9 @@ Más detalle en [docs/arquitectura.md](docs/arquitectura.md). El estudio de qué
 | `pnpm capture <url…> [--tags a,b] [--industry x] [--dry]` | Captura sitios sueltos (`--dry` solo mide). |
 | `pnpm seed [--only fintech] [--limit 20] [--force]` | Siembra desde `data/seed-sites.json`. |
 | `pnpm reanalyze` | Recalcula el DNA de todo el corpus con el análisis actual. |
+| `pnpm seed:apps [--only finance] [--force]` | Captura las apps de iOS verificadas de `data/seed-apps.json`. |
+| `pnpm reclassify:apps` | Vuelve a clasificar el tipo de cada pantalla de app con las reglas actuales (sin bajar nada). |
+| `pnpm eval [holdout]` · `pnpm eval:ios [holdout]` | Exactitud del clasificador de secciones y de las medidas de iOS contra etiquetas a ciegas. |
 | `pnpm test` | Contratos de comportamiento con páginas sintéticas, sin datos de terceros. |
 
 ## Legal y ética
@@ -160,6 +177,7 @@ Más detalle en [docs/arquitectura.md](docs/arquitectura.md). El estudio de qué
 - Captura solo páginas públicas, a ritmo humano y con un navegador normal.
 - Los screenshots son material de referencia **local**: no se redistribuyen y el repo no los incluye.
 - Las respuestas citan siempre la URL original.
+- Las apps de iOS salen de la API pública de Apple (iTunes Search/Lookup, sin cuenta ni scraping de la tienda). El paquete trae las medidas y la URL pública de cada captura en la CDN de Apple; las imágenes se bajan en tu máquina cuando las pides. Cada respuesta enlaza la ficha de la App Store.
 - Los DESIGN.md indexados vienen de repos con licencia MIT y se cita la fuente de cada uno.
 - Mobbin se estudió solo a través de su MCP oficial, para entender su contrato. Ver [research/mobbin-contract.md](research/mobbin-contract.md).
 - El corpus empaquetado trae medidas (tokens, estructura, textos cortos de títulos y botones), nunca capturas. ¿Es tu sitio y quieres que lo retiremos? Escríbenos en [github.com/ruloCode](https://github.com/ruloCode) y lo quitamos en la siguiente versión.
