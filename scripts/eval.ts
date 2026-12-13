@@ -8,9 +8,10 @@ type Label = { ref_id: string; label: string; secondary: string | null; note?: s
 // pnpm eval [ajuste|holdout] [salida.json]
 const set = process.argv[2] === "holdout" ? "holdout" : "ajuste";
 const prefix = set === "holdout" ? "holdout-labels-" : "labels-";
-const labels: Label[] = readdirSync("research/eval")
+// labels-2026-12.json se etiquetó DESPUÉS de la recaptura: la lista de stale no le aplica
+const labels: Array<Label & { fresh?: boolean }> = readdirSync("research/eval")
   .filter((f) => f.startsWith(prefix) && /-\d+\.json$/.test(f))
-  .flatMap((f) => JSON.parse(readFileSync(`research/eval/${f}`, "utf8")));
+  .flatMap((f) => (JSON.parse(readFileSync(`research/eval/${f}`, "utf8")) as Label[]).map((l) => ({ ...l, fresh: f.includes("2026-12") })));
 
 // sitios recapturados después de etiquetar: sus índices de sección pudieron moverse
 const stale = new Set<string>(existsSync("research/eval/stale-sites.json") ? JSON.parse(readFileSync("research/eval/stale-sites.json", "utf8")) : []);
@@ -24,7 +25,7 @@ for (const l of labels) {
   }
   const [id, idx] = l.ref_id.split("#");
   const site = getSite(id);
-  if (site && stale.has(site.id)) {
+  if (site && !l.fresh && stale.has(site.id)) {
     missing++;
     continue;
   }

@@ -1,12 +1,12 @@
 {
  "set": "holdout",
- "date": "2026-10-09",
+ "date": "2026-12-13",
  "evaluated": 130,
  "excluded_unclear": 12,
  "missing": 0,
- "accuracy": 0.485,
- "accuracy_with_secondary": 0.538,
- "content_rate_predicted": 0.115,
+ "accuracy": 0.592,
+ "accuracy_with_secondary": 0.638,
+ "content_rate_predicted": 0.085,
  "per_type": [
   {
    "type": "banner",
@@ -25,16 +25,16 @@
   {
    "type": "blog",
    "gold": 18,
-   "predicted": 0,
-   "precision": null,
-   "recall": 0
+   "predicted": 11,
+   "precision": 0.91,
+   "recall": 0.56
   },
   {
    "type": "comparison",
    "gold": 9,
-   "predicted": 0,
-   "precision": null,
-   "recall": 0
+   "predicted": 3,
+   "precision": 1,
+   "recall": 0.33
   },
   {
    "type": "contact",
@@ -46,15 +46,15 @@
   {
    "type": "content",
    "gold": 3,
-   "predicted": 15,
+   "predicted": 11,
    "precision": 0,
    "recall": 0
   },
   {
    "type": "cta",
    "gold": 6,
-   "predicted": 15,
-   "precision": 0.27,
+   "predicted": 10,
+   "precision": 0.4,
    "recall": 0.67
   },
   {
@@ -95,9 +95,9 @@
   {
    "type": "hero",
    "gold": 10,
-   "predicted": 7,
-   "precision": 0.86,
-   "recall": 0.6
+   "predicted": 8,
+   "precision": 0.88,
+   "recall": 0.7
   },
   {
    "type": "integrations",
@@ -130,8 +130,8 @@
   {
    "type": "pricing",
    "gold": 3,
-   "predicted": 6,
-   "precision": 0.17,
+   "predicted": 3,
+   "precision": 0.33,
    "recall": 0.33
   },
   {
@@ -158,15 +158,15 @@
   {
    "type": "team",
    "gold": 3,
-   "predicted": 7,
-   "precision": 0.14,
+   "predicted": 6,
+   "precision": 0.17,
    "recall": 0.33
   },
   {
    "type": "testimonials",
    "gold": 9,
-   "predicted": 6,
-   "precision": 0.67,
+   "predicted": 4,
+   "precision": 1,
    "recall": 0.44
   },
   {
@@ -183,22 +183,6 @@
    "n": 4
   },
   {
-   "confusion": "blog → cta",
-   "n": 4
-  },
-  {
-   "confusion": "blog → content",
-   "n": 4
-  },
-  {
-   "confusion": "comparison → pricing",
-   "n": 4
-  },
-  {
-   "confusion": "blog → team",
-   "n": 3
-  },
-  {
    "confusion": "team → showcase",
    "n": 2
   },
@@ -207,19 +191,15 @@
    "n": 2
   },
   {
-   "confusion": "showcase → cta",
-   "n": 2
-  },
-  {
    "confusion": "blog → features",
    "n": 2
   },
   {
-   "confusion": "blog → testimonials",
+   "confusion": "contact → cta",
    "n": 2
   },
   {
-   "confusion": "contact → cta",
+   "confusion": "blog → team",
    "n": 2
   },
   {
@@ -236,6 +216,26 @@
   },
   {
    "confusion": "contact → team",
+   "n": 1
+  },
+  {
+   "confusion": "testimonials → content",
+   "n": 1
+  },
+  {
+   "confusion": "showcase → cta",
+   "n": 1
+  },
+  {
+   "confusion": "feature-split → content",
+   "n": 1
+  },
+  {
+   "confusion": "faq → cta",
+   "n": 1
+  },
+  {
+   "confusion": "showcase → bento",
    "n": 1
   }
  ]
