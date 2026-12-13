@@ -1,0 +1,64 @@
+# Publica matiz-mcp en npm con Trusted Publishing (OIDC): sin token ni código de un solo uso.
+# Se dispara al empujar un tag vX.Y.Z, o a mano desde Actions (publica la versión de package.json).
+# El trusted publisher de npm debe apuntar a este archivo: publish.yml.
+name: Publicar en npm
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  id-token: write # OIDC para npm
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false # sin caché en builds de publicación
+
+      # Trusted Publishing exige npm >= 11.5.1.
+      - run: npm install -g npm@latest
+
+      - name: El tag coincide con package.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          PKG_VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$PKG_VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "El tag $GITHUB_REF_NAME no coincide con package.json ($PKG_VERSION)"
+            exit 1
+          fi
+
+      - name: Saltar si la versión ya está en npm
+        id: check
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if npm view "matiz-mcp@$VERSION" version >/dev/null 2>&1; then
+            echo "matiz-mcp@$VERSION ya está publicada; no hay nada que hacer."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.check.outputs.skip != 'true'
+        run: pnpm install --frozen-lockfile
+
+      # `npm publish` corre prepare (build) y prepublishOnly (typecheck + tests).
+      - if: steps.check.outputs.skip != 'true'
+        run: npm publish --access public
