@@ -19,6 +19,8 @@ import { layoutBoard } from "./layout.js";
 import { renderOverview, renderScreen, tailwindSource } from "./render.js";
 import * as store from "./store.js";
 import { curatedIndustry } from "../analysis/industry.js";
+import { iosTheme, measuredAppRadius, themeFromApp } from "./ios-system.js";
+import { getApp } from "../apps/db.js";
 
 let queue = Promise.resolve();
 function serial<T>(fn: () => Promise<T>): Promise<T> {
@@ -128,7 +130,7 @@ export function registerStudioTools(server: McpServer) {
         name: z.string().min(1).max(80),
         brief: z.string().max(4000).optional().describe("Qué se diseña y para quién (queda en el tablero y en la entrega)"),
         project: z.string().optional().describe("Proyecto de gusto (remember_taste): sus reglas vuelven en la respuesta"),
-        base_ref: z.string().optional().describe("Sitio del corpus cuya marca medida es la base, p. ej. 'linear.app'"),
+        base_ref: z.string().optional().describe("Sitio del corpus cuya marca medida es la base ('linear.app'); 'ios' / 'ios-dark' = sistema de Apple (HIG); 'app:<id>' = una app de iOS medida"),
         theme: themeSchema,
       },
       annotations: { readOnlyHint: false },
@@ -137,7 +139,14 @@ export function registerStudioTools(server: McpServer) {
       const id = slugify(a.name);
       const prev = store.getBoard(id);
       let base: BoardTheme = prev?.theme ?? DEFAULT_THEME;
-      if (a.base_ref) {
+      if (a.base_ref === "ios" || a.base_ref === "ios-dark") {
+        base = iosTheme(a.base_ref === "ios-dark" ? "dark" : "light", measuredAppRadius());
+      } else if (a.base_ref?.startsWith("app:")) {
+        const app = getApp(a.base_ref);
+        if (!app) return fail(`No está en el corpus: ${a.base_ref}. Búscala con search_references (platform ios) o agrégala con capture_app.`);
+        if (!app.summary.palette.background) return fail(`${app.name} no tiene pantallas de interfaz medidas (solo montajes de marketing): elige otra app o 'ios'.`);
+        base = themeFromApp(app, measuredAppRadius());
+      } else if (a.base_ref) {
         const site = findSite(a.base_ref);
         if (!site) return fail(`No está en el corpus: ${a.base_ref}. Búscalo con search_references o captúralo con capture_site.`);
         base = themeFromDna(site.dna, { ref_id: site.id, name: site.name, url: site.url });
@@ -186,7 +195,7 @@ export function registerStudioTools(server: McpServer) {
         board: z.string().min(1),
         name: z.string().min(1).max(80).describe("Nombre visible, p. ej. 'Home', 'Pricing · B'"),
         html: z.string().min(1).max(400_000),
-        viewport: z.enum(["desktop", "tablet", "mobile"]).default("desktop").describe("desktop 1440 · tablet 834 · mobile 390"),
+        viewport: z.enum(["desktop", "tablet", "mobile", "ios"]).optional().describe("desktop 1440 · tablet 834 · mobile 390 · ios 393×852 (iPhone, reglas de la HIG). Por defecto desktop, o ios si el tablero es de iOS"),
         variant_of: z.string().optional().describe("Nombre de la pantalla de la que esta es variante"),
         note: z.string().max(1000).optional().describe("Qué cambió o qué se quiso probar (va al historial de versiones)"),
         image: z.enum(["thumb", "full", "none"]).default("thumb"),
@@ -203,7 +212,7 @@ export function registerStudioTools(server: McpServer) {
         if (variantOf === slug) return fail("Una pantalla no puede ser variante de sí misma: usa otro nombre.");
         requireScreen(board.id, variantOf);
       }
-      const vp = a.viewport as ViewportName;
+      const vp = (a.viewport ?? (board.theme.platform === "ios" ? "ios" : "desktop")) as ViewportName;
       const s = store.upsertScreen({ boardId: board.id, slug, name: a.name, viewport: vp, width: VIEWPORTS[vp].width, html: a.html, note: a.note, variantOf });
       const res = await renderAndStore(board.id, board.theme, s, false);
       const url = await galleryUrl();
@@ -246,7 +255,7 @@ export function registerStudioTools(server: McpServer) {
         sections: z.array(z.string()).max(30).optional().describe("Secuencia de tipos de sección, en orden"),
         industry: z.string().optional().describe("Si no hay sections: industria del corpus para la secuencia típica (ai, devtools, fintech…)"),
         page: z.string().optional().describe("Tipo de página del corpus (home por defecto): pricing, about, features…"),
-        viewport: z.enum(["desktop", "tablet", "mobile"]).default("desktop"),
+        viewport: z.enum(["desktop", "tablet", "mobile", "ios"]).default("desktop"),
       },
       _meta: UI_META,
       annotations: { readOnlyHint: false },
@@ -358,7 +367,7 @@ export function registerStudioTools(server: McpServer) {
       if (a.ref_id && !ref) return fail(`No está en el corpus: ${a.ref_id}`);
       const r = await serial(() => renderScreen({ boardId: board.id, slug: s.slug, version: s.version, name: s.name, html: s.html, theme: board.theme, viewport: s.viewport, measure: true }));
       const small =
-        a.responsive && s.viewport !== "mobile"
+        a.responsive && s.viewport !== "mobile" && s.viewport !== "ios"
           ? await serial(() => renderScreen({ boardId: board.id, slug: `${s.slug}--390`, version: s.version, name: s.name, html: s.html, theme: board.theme, viewport: "mobile" })).catch(() => undefined)
           : undefined;
       const report = checkScreen({

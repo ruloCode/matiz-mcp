@@ -169,6 +169,24 @@ const out = ex.json.dir;
 check(out && existsSync(join(out, "handoff.md")) && existsSync(join(out, "theme.css")) && existsSync(join(out, "__matiz", "tailwind.js")), "export_board: handoff + theme + tailwind");
 check(out && readFileSync(join(out, "screens", "home.html"), "utf8").includes("../__matiz/tailwind.js"), "HTML exportado apunta a su Tailwind local");
 
+// ---- iOS: sistema de Apple (HIG) como base, viewport ios y reglas de 44 pt / 11 pt
+const ib = await call("create_board", { name: "Smoke iOS", brief: "App de hábitos para iPhone", base_ref: "ios" });
+check(!ib.isError && ib.json.theme && ib.json.class_guide?.ios?.type_scale?.["text-ios-body"]?.startsWith("Body: 17/22"), "create_board base_ref=ios trae la escala Dynamic Type");
+const IOS = `
+<main class="min-h-screen bg-background pt-[var(--safe-top)]">
+  <h1 class="px-4 pt-3 text-ios-large-title font-bold">Hoy</h1>
+  <ul class="mx-4 mt-4 rounded-brand bg-surface divide-y divide-border">
+    <li class="flex items-center justify-between px-4 min-h-11"><span class="text-ios-body">Leer 20 min</span><button class="text-primary text-ios-body px-2 min-h-11">Hecho</button></li>
+    <li class="flex items-center justify-between px-4 min-h-11"><span class="text-ios-body">Caminar</span><button class="text-primary text-[9px] px-1 py-0.5">ok</button></li>
+  </ul>
+</main>`;
+const ip = await call("put_screen", { board: "smoke-ios", name: "Hoy", html: IOS });
+check(!ip.isError && /393/.test(JSON.stringify(ip.json.viewport ?? "")), `put_screen en un tablero iOS usa el viewport ios (${JSON.stringify(ip.json.viewport)})`);
+const ic = await call("check_screen", { board: "smoke-ios", screen: "Hoy" });
+const icTxt = JSON.stringify(ic.json);
+check(/44px/.test(icTxt), "check_screen marca el objetivo táctil de menos de 44 pt");
+check(/11 pt/.test(icTxt), "check_screen marca el texto por debajo de 11 pt");
+
 console.log(`\n${fails ? `✗ ${fails} fallas` : "✓ todo bien"} · MATIZ_HOME=${home} · lienzo ${gallery}/studio/smoke-nube`);
 if (process.argv.includes("--keep")) {
   console.log("--keep: el servidor sigue arriba para mirar el lienzo (Ctrl+C para salir)");

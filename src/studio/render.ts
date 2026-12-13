@@ -89,7 +89,7 @@ export async function renderScreen(o: {
     await page.evaluate(() => document.fonts?.ready).catch(() => {});
     await page.waitForTimeout(250);
 
-    const probe = (await page.evaluate(`(${PROBE})(${JSON.stringify({ fonts: [...new Set([o.theme.fonts.heading, o.theme.fonts.body])], touch: vp.mobile, width: vp.width })})`)) as ProbeResult;
+    const probe = (await page.evaluate(`(${PROBE})(${JSON.stringify({ fonts: [...new Set([o.theme.fonts.heading, o.theme.fonts.body])], touch: vp.mobile, width: vp.width, minTarget: o.viewport === "ios" || o.theme.platform === "ios" ? 44 : 32, minText: o.viewport === "ios" || o.theme.platform === "ios" ? 11 : 0 })})`)) as ProbeResult;
     const dir = join(STUDIO, o.boardId);
     mkdirSync(dir, { recursive: true });
     const height = Math.min(Math.max(probe.height, vp.height), 14_000);

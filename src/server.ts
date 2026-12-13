@@ -17,7 +17,7 @@ import { aggregateComposition } from "./analysis/composition.js";
 import { critique } from "./analysis/critique.js";
 import { blueprint, type TreeNode } from "./analysis/blueprint.js";
 import { toDesignMd, toDtcg } from "./analysis/designmd.js";
-import { contrastRatio, parseColor, tonalScale } from "./analysis/color.js";
+import { contrastRatio, nameColor, parseColor, tonalScale } from "./analysis/color.js";
 import { distinctiveTraits } from "./analysis/uniqueness.js";
 import { toCssVariables, toTailwindTheme } from "./analysis/exports.js";
 import { deepForAgent, loadDeep } from "./analysis/deep.js";
@@ -30,6 +30,13 @@ import { registerStudioPrompt, registerStudioTools } from "./studio/tools.js";
 import { existsSync } from "node:fs";
 import { fail, guard, image, ok, text, type Content } from "./mcp-util.js";
 import { curatedIndustry } from "./analysis/industry.js";
+import { matchStyle, understandQuery, type StyleFilter } from "./query.js";
+import { searchAppScreens } from "./apps/find.js";
+import { allApps, appCount, getApp } from "./apps/db.js";
+import { captureApp, ensureThumb } from "./apps/capture.js";
+import { appBody, appSimilarity, screenBody } from "./apps/present.js";
+import { SCREEN_TYPES, type ScreenType } from "./apps/types.js";
+import { readFileSync } from "node:fs";
 
 /** Resumen compacto del DNA: lo que un agente necesita para construir, sin ruido. */
 function tokens(d: Dna) {
@@ -64,8 +71,37 @@ function tokens(d: Dna) {
 
 const MAX_IMAGES = 8;
 
+/** Versión del paquete (una sola fuente: package.json). */
+const VERSION: string = (() => {
+  try {
+    return JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
+  } catch {
+    return "0.0.0";
+  }
+})();
+
+const styleShape = z
+  .object({
+    shadows: z.enum(["none", "subtle", "heavy"]).optional(),
+    radius: z.enum(["sharp", "soft", "rounded", "pill"]).optional(),
+    density: z.enum(["airy", "balanced", "dense"]).optional(),
+    clean: z.boolean().optional().describe("limpio = pocos colores, sin fondos de color, densidad no apretada (apps: ≥ 80 % neutro, ≤ 6 colores)"),
+    mood: z.enum(["monochrome", "colorful", "vivid accent", "tinted background", "warm neutrals", "cool neutrals"]).optional(),
+    pairing: z.string().optional().describe("serif | sans | mono | display"),
+  })
+  .optional()
+  .describe("Filtro DURO de estilo medido (lo que no cumple queda fuera). Lo que digas en la consulta ('limpio', 'con sombras suaves') se aplica solo como preferencia.");
+
+/** Miniatura de una pantalla de app (se baja de la CDN de Apple la primera vez, no viene en el paquete). */
+async function appImage(s: Parameters<typeof ensureThumb>[0], full = false): Promise<Content[]> {
+  if (full && s.shot && existsSync(s.shot)) return image(s.shot);
+  const t = await ensureThumb(s);
+  if (full && s.shot && existsSync(s.shot)) return image(s.shot);
+  return t ? image(t) : [];
+}
+
 const server = new McpServer(
-  { name: "matiz", version: "0.3.0" },
+  { name: "matiz", version: VERSION },
   {
     instructions:
       "Referencias de diseño como datos. Flujo recomendado para diseñar algo nuevo: " +
@@ -74,6 +110,9 @@ const server = new McpServer(
       "para fijar la identidad con evidencia; 4) get_design_md de la referencia elegida como base de tokens; " +
       "5) al terminar, critique_against_reference con la URL local del build. Cita siempre la URL original del sitio. " +
       "Si el corpus no cubre lo que necesitas, capture_site agrega cualquier sitio público. " +
+      "APPS DE iOS: search_references con platform 'ios' (o 'app de iphone' en la consulta) busca pantallas reales de la " +
+      "App Store por tipo (paywall, onboarding, settings…), tema y estilo medido (limpio, sombras, radio); capture_app agrega una app. " +
+      "Para diseñar una app, create_board con base_ref 'ios' o 'ios-dark' (sistema de Apple) o 'app:<id>' (una app medida). " +
       "ESTUDIO (diseñar pantallas antes del código, como en Figma): create_board fija el sistema (base_ref = marca medida), " +
       "put_screen dibuja cada pantalla en HTML + Tailwind con esos tokens y te devuelve la miniatura, check_screen la mide " +
       "contra el sistema y la referencia, open_board la muestra al humano en un lienzo, get_board trae sus comentarios " +
@@ -89,13 +128,19 @@ server.registerTool(
     description:
       "Busca sitios o secciones (hero, pricing, faq, footer…) en el corpus con lenguaje natural (es/en). " +
       "Cada resultado trae tokens medidos (colores con rol, tipografía, radio, botón primario), la secuencia de secciones " +
-      "y una miniatura. Describe UNA cosa por búsqueda. Usa section_type para fijar el tipo y theme/industry para filtrar.",
+      "y una miniatura. Describe UNA cosa por búsqueda. Usa section_type para fijar el tipo y theme/industry para filtrar. " +
+      "La consulta se entiende: 'pricing oscuro de fintech, limpio y con sombras suaves' aplica tema, industria y estilo " +
+      "(la respuesta dice qué entendió en 'understood'). platform 'ios' busca pantallas de apps de iPhone (screen_type: " +
+      `${SCREEN_TYPES.filter((t) => t !== "other").join(", ")}).`,
     inputSchema: {
       query: z.string().min(1).max(400).describe("Qué buscas, p. ej. 'pricing con 3 planes y toggle anual' o 'hero oscuro con tipografía serif grande'"),
       kind: z.enum(["site", "section", "any"]).optional().describe("site = páginas completas; section = bloques sueltos. Por defecto se infiere de la consulta."),
       section_type: z.enum(SECTION_TYPES as [SectionType, ...SectionType[]]).optional(),
       theme: z.enum(["light", "dark"]).optional(),
-      industry: z.string().optional().describe("ai, devtools, fintech, productivity, design, ecommerce, health, education, marketing, media, travel, agency, hardware"),
+      industry: z.string().optional().describe("ai, devtools, fintech, productivity, design, ecommerce, health, education, marketing, media, travel, agency, hardware, hr, security, website-builder, social, food, nonprofit"),
+      platform: z.enum(["web", "ios"]).optional().describe("web = sitios; ios = pantallas de apps de iPhone. Por defecto web, salvo que la consulta pida iOS/iPhone"),
+      screen_type: z.enum(SCREEN_TYPES as unknown as [ScreenType, ...ScreenType[]]).optional().describe("Solo con platform ios: tipo de pantalla"),
+      style: styleShape,
       project: z.string().optional().describe("Aplica la memoria de gusto de este proyecto al ranking"),
       page: z.enum(PAGE_TYPES).optional().describe("Solo esta clase de página (pricing, signup, about…). Sin filtro busca en todas"),
       viewport: z.enum(["desktop", "mobile"]).default("desktop").describe("mobile = capturas a 390 px"),
@@ -105,7 +150,20 @@ server.registerTool(
     },
   },
   guard(async (a) => {
-    const { hits, total, inferredType } = search({
+    const platform = a.platform ?? (a.screen_type ? "ios" : understandQuery(a.query).platform) ?? "web";
+    if (platform === "ios") {
+      const r = searchAppScreens({ query: a.query, screenType: a.screen_type, theme: a.theme, industry: a.industry, style: a.style as StyleFilter | undefined, limit: a.limit, offset: a.offset });
+      if (!r.hits.length)
+        return ok([text({ query: a.query, understood: r.understood, results: [], note: `Sin pantallas que cumplan eso entre ${appCount()} apps de iOS. Afloja un filtro o agrega apps con capture_app.` })]);
+      const content: Content[] = [text({ query: a.query, understood: r.understood, total: r.total, offset: a.offset, results: r.hits.map((h) => ({ ...screenBody(h.app, h.screen), why: h.why })) })];
+      if (a.images)
+        for (const h of r.hits.slice(0, MAX_IMAGES)) {
+          const imgs = await appImage(h.screen);
+          if (imgs.length) content.push(text(`↓ ${h.refId} — ${h.app.name}${h.screen.measure.screenType ? ` · ${h.screen.measure.screenType}` : ""}`), ...imgs);
+        }
+      return ok(content);
+    }
+    const { hits, total, inferredType, understood } = search({
       query: a.query,
       kind: a.kind,
       sectionType: a.section_type,
@@ -116,9 +174,10 @@ server.registerTool(
       viewport: a.viewport,
       limit: a.limit,
       offset: a.offset,
+      style: a.style as StyleFilter | undefined,
     });
     if (!hits.length)
-      return ok([text(`Sin resultados para "${a.query}" en un corpus de ${allSites().length} sitios. Prueba otra formulación o captura sitios con capture_site.`)]);
+      return ok([text({ query: a.query, understood, results: [], note: `Sin resultados en un corpus de ${allSites().length} sitios. Prueba otra formulación, afloja el filtro de estilo o captura sitios con capture_site.` })]);
     const content: Content[] = [];
     const results = hits.map((h) => {
       const sec = h.sectionIdx !== undefined ? h.site.dna.sections.find((s) => s.idx === h.sectionIdx) : undefined;
@@ -137,7 +196,7 @@ server.registerTool(
         image_path: sec?.shot ?? h.site.shots.hero,
       };
     });
-    content.push(text({ query: a.query, inferred_section_type: inferredType, total, offset: a.offset, results }));
+    content.push(text({ query: a.query, inferred_section_type: inferredType, understood, total, offset: a.offset, results }));
     if (a.images) {
       for (const h of hits.slice(0, MAX_IMAGES)) {
         const sec = h.sectionIdx !== undefined ? h.site.dna.sections.find((s) => s.idx === h.sectionIdx) : undefined;
@@ -159,11 +218,29 @@ server.registerTool(
       "Todo lo medido de un sitio o sección: paleta completa con roles, niveles tipográficos, escala de radios y espaciado, " +
       "botones, cada sección con su tipo y POR QUÉ se clasificó así. image: thumb (ligera), full (resolución completa) o none.",
     inputSchema: {
-      ref_id: z.string().describe("ref_id de search_references (sitio 'linear.app' o sección 'linear.app#3'), o una URL ya capturada"),
+      ref_id: z.string().describe("ref_id de search_references (sitio 'linear.app', sección 'linear.app#3', app 'app:things-3' o pantalla 'app:things-3#2'), o una URL ya capturada"),
       image: z.enum(["thumb", "full", "none"]).default("thumb"),
     },
   },
   guard(async (a) => {
+    if (a.ref_id.startsWith("app:") || a.ref_id.includes("apps.apple.com")) {
+      const app = getApp(a.ref_id.startsWith("app:") ? a.ref_id : String(a.ref_id.match(/id(\d+)/)?.[1] ?? a.ref_id));
+      if (!app) return fail(`No está en el corpus: ${a.ref_id}. Agrégala con capture_app.`);
+      const idx = a.ref_id.includes("#") ? +a.ref_id.split("#")[1] : undefined;
+      const scr = idx !== undefined ? app.screens.find((s) => s.idx === idx) : undefined;
+      if (idx !== undefined && !scr) return fail(`${app.name} no tiene la pantalla #${idx} (tiene ${app.screens.length}).`);
+      if (scr) {
+        const body = { ...screenBody(app, scr), notes: scr.measure.notes, screen_box: scr.measure.screen, app_summary: appBody(app).summary };
+        return ok([text(body), ...(a.image === "none" ? [] : await appImage(scr, a.image === "full"))]);
+      }
+      const content: Content[] = [text(appBody(app))];
+      if (a.image !== "none")
+        for (const s of app.screens.filter((x) => x.measure.framing !== "promo").slice(0, 4)) {
+          const imgs = await appImage(s, a.image === "full");
+          if (imgs.length) content.push(text(`↓ ${s.id}`), ...imgs);
+        }
+      return ok(content);
+    }
     let site = findSite(a.ref_id);
     if (!site) return fail(`No está en el corpus: ${a.ref_id}. Captúralo con capture_site.`);
     const idx = a.ref_id.includes("#") ? +a.ref_id.split("#")[1] : undefined;
@@ -350,20 +427,42 @@ server.registerTool(
     title: "Sitios parecidos",
     description:
       "Vecinos de una referencia por ADN de diseño (tema, fondo, acento, tipografía, escala, radios, sombras, densidad, " +
-      "orden de secciones), con el desglose de en qué se parecen. Sirve para ampliar un moodboard o encontrar alternativas.",
+      "orden de secciones), con el desglose de en qué se parecen. Sirve para ampliar un moodboard o encontrar alternativas. " +
+      "Con una app ('app:<id>') compara apps de iOS por tema, fondo, acento, elevación, radio y limpieza.",
     inputSchema: {
       ref_id: z.string(),
       limit: z.number().int().min(1).max(15).default(6),
       same_industry: z.boolean().default(false),
+      style: styleShape,
       images: z.boolean().default(true),
     },
   },
   guard(async (a) => {
+    if (a.ref_id.startsWith("app:")) {
+      const baseApp = getApp(a.ref_id);
+      if (!baseApp) return fail(`No está en el corpus: ${a.ref_id}`);
+      const rankedApps = allApps()
+        .filter((x) => x.id !== baseApp.id && x.summary.measured > 0)
+        .filter((x) => !a.same_industry || x.genre === baseApp.genre)
+        .map((x) => ({ x, sim: appSimilarity(baseApp, x) }))
+        .sort((p, q) => q.sim.score - p.sim.score)
+        .slice(0, a.limit);
+      const content: Content[] = [
+        text({ base: { ref_id: baseApp.id, app: baseApp.name }, similar: rankedApps.map(({ x, sim }) => ({ ref_id: x.id, app: x.name, store_url: x.url, score: sim.score, parts: sim.parts, summary: appBody(x).summary })) }),
+      ];
+      if (a.images)
+        for (const { x } of rankedApps.slice(0, MAX_IMAGES)) {
+          const s = x.screens.find((y) => y.measure.framing === "raw") ?? x.screens.find((y) => y.measure.framing !== "promo");
+          if (s) content.push(text(`↓ ${s.id}`), ...(await appImage(s)));
+        }
+      return ok(content);
+    }
     const base = findSite(a.ref_id);
     if (!base) return fail(`No está en el corpus: ${a.ref_id}`);
     const ranked = homeSites()
       .filter((s) => s.id !== base.id && s.host !== base.host)
       .filter((s) => !a.same_industry || s.industry.some((i) => base.industry.includes(i)))
+      .filter((s) => !a.style || matchStyle(s.dna, a.style as StyleFilter).misses.length === 0)
       .map((s) => ({ s, sim: similarity(base.dna, s.dna) }))
       .sort((x, y) => y.sim.score - x.sim.score)
       .slice(0, a.limit);
@@ -495,11 +594,46 @@ server.registerTool(
     inputSchema: {
       ...filterShape,
       accent_family: z.string().optional(),
+      platform: z.enum(["web", "ios"]).default("web").describe("ios = paletas medidas de apps de iPhone (lo que se repite entre sus pantallas)"),
+      style: styleShape,
       limit: z.number().int().min(1).max(15).default(6),
     },
   },
   guard(async (a) => {
+    if (a.platform === "ios") {
+      const fam = (hex?: string) => {
+        const c = hex ? parseColor(hex) : null;
+        return c ? nameColor(c).family : undefined;
+      };
+      let apps = allApps().filter((x) => x.summary.measured > 0 && x.summary.palette.background);
+      if (a.query) {
+        const ids = new Set(searchAppScreens({ query: a.query, limit: 30, perApp: 1 }).hits.map((h) => h.app.id));
+        apps = apps.filter((x) => ids.has(x.id));
+      }
+      if (a.theme) apps = apps.filter((x) => x.summary.theme === a.theme);
+      if (a.industry) apps = apps.filter((x) => appBody(x).industry.includes(a.industry!.toLowerCase()));
+      if (a.accent_family) apps = apps.filter((x) => fam(x.summary.palette.accent) === a.accent_family!.toLowerCase());
+      const st = a.style as StyleFilter | undefined;
+      if (st?.clean !== undefined) apps = apps.filter((x) => ((x.summary.clean_share ?? 0) >= 0.5) === st.clean);
+      if (st?.shadows) apps = apps.filter((x) => (st.shadows === "none" ? x.summary.elevation === "flat" || x.summary.elevation === "border" : x.summary.elevation === "shadow"));
+      const palettes = apps.slice(0, a.limit).map((x) => {
+        const p = x.summary.palette;
+        const acc = p.accent && parseColor(p.accent);
+        return {
+          ref_id: x.id,
+          app: x.name,
+          store_url: x.url,
+          theme: x.summary.theme,
+          roles: p,
+          clean_share: x.summary.clean_share,
+          elevation: x.summary.elevation,
+          accent_scale: acc ? tonalScale(acc) : undefined,
+        };
+      });
+      return ok([text({ platform: "ios", apps: apps.length, palettes, note: "Roles que se repiten entre las pantallas de interfaz de cada app (el acento exige ≥ 2 pantallas)." })]);
+    }
     let sites = pickSites(a);
+    if (a.style) sites = sites.filter((x) => matchStyle(x.dna, a.style as StyleFilter).misses.length === 0);
     if (a.accent_family) sites = sites.filter((s) => s.dna.palette.swatches.find((w) => w.role === "accent")?.family === a.accent_family!.toLowerCase());
     const palettes = sites.slice(0, a.limit).map((s) => {
       const p = s.dna.palette;
@@ -568,6 +702,30 @@ server.registerTool(
       text({ ref_id: record.id, site: record.name, url: record.url, seconds: +(ms / 1000).toFixed(1), tokens: tokens(record.dna), sequence: record.dna.sequence, deep }),
       ...image(record.shots.heroThumb),
     ]);
+  }),
+);
+
+server.registerTool(
+  "capture_app",
+  {
+    title: "Capturar una app de iOS",
+    description:
+      "Agrega una app de iPhone al corpus desde la App Store (nombre, id o URL de apps.apple.com): baja sus capturas públicas, " +
+      "separa pantallas reales de montajes de marketing, mide paleta, limpieza, elevación (sombra/borde/plano) y radio, y " +
+      "clasifica cada pantalla por su texto (en macOS, con el OCR del sistema). ~10–20 s.",
+    inputSchema: {
+      app: z.string().min(2).describe("Nombre ('Things 3'), id numérico o URL de apps.apple.com"),
+      country: z.string().length(2).default("us").describe("Tienda (us, co, mx, es…): cambia el idioma de las capturas"),
+      tags: z.array(z.string()).optional(),
+      max_screens: z.number().int().min(1).max(10).default(8),
+    },
+    annotations: { readOnlyHint: false, openWorldHint: true },
+  },
+  guard(async (a) => {
+    const { app, ms, ocr } = await serial(() => captureApp(a.app, { country: a.country.toLowerCase(), tags: a.tags, maxScreens: a.max_screens }));
+    const content: Content[] = [text({ ...appBody(app), seconds: +(ms / 1000).toFixed(1), ocr: ocr ? "Vision (macOS)" : "sin OCR: sin tipo de pantalla ni texto" })];
+    for (const s of app.screens.filter((x) => x.measure.framing !== "promo").slice(0, 3)) content.push(text(`↓ ${s.id}`), ...(await appImage(s)));
+    return ok(content);
   }),
 );
 
@@ -664,7 +822,7 @@ server.registerTool(
   "corpus_stats",
   {
     title: "Qué hay en el corpus",
-    description: "Cuántos sitios hay, por industria, tema y tipo de sección. Úsalo para saber qué se puede pedir.",
+    description: "Cuántos sitios hay, por industria, tema y tipo de sección, y cuántas apps de iOS y pantallas por tipo. Úsalo para saber qué se puede pedir.",
     inputSchema: {},
   },
   guard(async () => {
@@ -676,6 +834,9 @@ server.registerTool(
       return Object.fromEntries([...m.entries()].sort((a, b) => b[1] - a[1]));
     };
     const types = db.prepare("SELECT type, count(*) AS n FROM sections GROUP BY type ORDER BY n DESC").all();
+    const apps = allApps();
+    const screens = apps.flatMap((x) => x.screens);
+    const ui = screens.filter((x) => x.measure.framing !== "promo");
     const docs = db.prepare("SELECT count(*) AS n FROM design_docs").get() as { n: number };
     return ok([
       text({
@@ -689,6 +850,17 @@ server.registerTool(
         pages: count(sites.map((s) => s.page ?? "home")),
         viewports: count(sites.map((s) => s.viewport ?? "desktop")),
         latest: sites.slice(0, 10).map((s) => s.id),
+        ios: {
+          apps: apps.length,
+          screens: screens.length,
+          measured_screens: ui.length,
+          framing: count(screens.map((x) => x.measure.framing)),
+          screen_types: count(ui.map((x) => x.measure.screenType ?? "sin texto")),
+          themes: count(ui.map((x) => x.measure.theme ?? "?")),
+          clean: ui.filter((x) => x.measure.metrics?.clean).length,
+          elevation: count(ui.map((x) => x.measure.elevation?.style ?? "?")),
+          genres: count(apps.map((x) => x.genre)),
+        },
       }),
     ]);
   }),

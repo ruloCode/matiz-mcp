@@ -26,10 +26,12 @@ export interface ProbeResult {
     lowContrast: Array<ElementDesc & { ratio: number; min: number; fg: string; bg: string; size: number }>;
     missingFonts: string[];
     smallTargets: ElementDesc[];
+    tinyText?: Array<ElementDesc & { size: number }>;
     /** Textos que se pisan (porcentaje del más chico tapado). */
     overlaps?: Array<{ a: ElementDesc; b: ElementDesc; share: number }>;
   };
   targets: ElementDesc[];
+  minTarget?: number;
 }
 
 export interface TellEx { tag: string; text: string; path: string; box: [number, number, number, number] }
@@ -87,9 +89,17 @@ export function probeFindings(p: ProbeResult): StudioFinding[] {
     f.push({
       severity: "medium",
       area: "touch",
-      message: `${p.issues.smallTargets.length} objetivo(s) táctiles de menos de 32px.`,
+      message: `${p.issues.smallTargets.length} objetivo(s) táctiles de menos de ${p.minTarget ?? 32}px${(p.minTarget ?? 32) === 44 ? " (iOS pide 44×44 pt, HIG)" : ""}.`,
       where: p.issues.smallTargets.slice(0, 3).map((e) => `${where(e)} ${e.box[2]}×${e.box[3]}`).join(" · "),
       fix: "Botones y enlaces sueltos de al menos 44px de alto en móvil (py-3, min-h-11).",
+    });
+  if (p.issues.tinyText?.length)
+    f.push({
+      severity: "medium",
+      area: "typography",
+      message: `${p.issues.tinyText.length} texto(s) por debajo de 11 pt, el mínimo de iOS (HIG, Typography).`,
+      where: p.issues.tinyText.slice(0, 3).map((e) => `${where(e)} ${e.size}px`).join(" · "),
+      fix: "Usa la escala Dynamic Type del tablero: text-ios-caption-2 (11/13) es lo más chico.",
     });
   return f;
 }
