@@ -8,7 +8,7 @@ import { z } from "zod";
 import { HOME, allSites, findSite, homeSites, openDb } from "./db.js";
 import { PAGE_TYPES } from "./pages.js";
 import { fontAvailability } from "./analysis/fonts.js";
-import { corpusIsEmpty, importPack } from "./pack.js";
+import { corpusIsEmpty, importPack, importPackApps } from "./pack.js";
 import { designDocCount, seedDesignDocs } from "./design-docs.js";
 import { search, searchDesignDocs } from "./search.js";
 import { captureSite, extractSectionTree } from "./capture/capture.js";
@@ -906,7 +906,11 @@ server.registerPrompt(
 // primera ejecución en una máquina: el corpus empaquetado entra antes de aceptar llamadas
 if (corpusIsEmpty()) {
   const r = importPack();
-  process.stderr.write(`[matiz] corpus inicial: ${r.imported} sitios importados en ${HOME}\n`);
+  process.stderr.write(`[matiz] corpus inicial: ${r.imported} sitios y ${r.apps} apps de iOS importados en ${HOME}\n`);
+} else {
+  // una instalación de una versión anterior: le llegan las apps de iOS del paquete nuevo
+  const n = importPackApps();
+  if (n) process.stderr.write(`[matiz] ${n} apps de iOS importadas del paquete\n`);
 }
 
 const transport = new StdioServerTransport();
