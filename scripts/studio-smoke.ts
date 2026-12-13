@@ -179,6 +179,10 @@ const IOS = `
     <li class="flex items-center justify-between px-4 min-h-11"><span class="text-ios-body">Leer 20 min</span><button class="text-primary text-ios-body px-2 min-h-11">Hecho</button></li>
     <li class="flex items-center justify-between px-4 min-h-11"><span class="text-ios-body">Caminar</span><button class="text-primary text-[9px] px-1 py-0.5">ok</button></li>
   </ul>
+  <nav class="fixed bottom-0 inset-x-0 flex justify-around bg-surface pb-[var(--safe-bottom)]">
+    <a class="min-h-11 px-2 text-ios-caption-1">Hoy</a><a class="min-h-11 px-2 text-ios-caption-1">Racha</a><a class="min-h-11 px-2 text-ios-caption-1">Diario</a>
+    <a class="min-h-11 px-2 text-ios-caption-1">Retos</a><a class="min-h-11 px-2 text-ios-caption-1">Amigos</a><a class="min-h-11 px-2 text-ios-caption-1">Ajustes</a>
+  </nav>
 </main>`;
 const ip = await call("put_screen", { board: "smoke-ios", name: "Hoy", html: IOS });
 check(!ip.isError && /393/.test(JSON.stringify(ip.json.viewport ?? "")), `put_screen en un tablero iOS usa el viewport ios (${JSON.stringify(ip.json.viewport)})`);
@@ -186,6 +190,7 @@ const ic = await call("check_screen", { board: "smoke-ios", screen: "Hoy" });
 const icTxt = JSON.stringify(ic.json);
 check(/44px/.test(icTxt), "check_screen marca el objetivo táctil de menos de 44 pt");
 check(/11 pt/.test(icTxt), "check_screen marca el texto por debajo de 11 pt");
+check(/6 elementos/.test(icTxt), "check_screen marca la barra de 6 pestañas (en iPhone caben 5)");
 
 console.log(`\n${fails ? `✗ ${fails} fallas` : "✓ todo bien"} · MATIZ_HOME=${home} · lienzo ${gallery}/studio/smoke-nube`);
 if (process.argv.includes("--keep")) {

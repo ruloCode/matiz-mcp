@@ -144,6 +144,22 @@
     return out;
   }
 
+  // barra de pestañas de iOS: una franja fija pegada abajo, casi de todo el ancho, con sus botones.
+  // Más de 5 en iPhone: la quinta se vuelve «More» (HIG, Tab bars; UITabBarController).
+  function tabBar() {
+    if (!opts.minText) return null;
+    const vh = innerHeight, vw = innerWidth;
+    for (const el of document.querySelectorAll("body *")) {
+      const cs = getComputedStyle(el);
+      if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < vh - 4 || r.height > 140 || r.width < vw * 0.8 || !visible(el)) continue;
+      const items = Array.from(el.querySelectorAll("a, button, [role=tab]")).filter((x) => visible(x) && !x.parentElement.closest("a, button, [role=tab]"));
+      if (items.length >= 2) return Object.assign(desc(el), { items: items.length });
+    }
+    return null;
+  }
+
   const smallTargets = [];
   if (opts.touch) {
     for (const el of document.querySelectorAll("a[href], button, [role=button], input, select, textarea")) {
@@ -203,7 +219,7 @@
     height: Math.max(doc.scrollHeight, document.body.scrollHeight),
     tailwind,
     empty: !document.body.innerText.trim() && !document.images.length && !document.querySelector("svg"),
-    issues: { overflow, brokenImages, lowContrast: lowContrast.slice(0, 10), missingFonts, smallTargets, overlaps, tinyText: tinyText() },
+    issues: { overflow, brokenImages, lowContrast: lowContrast.slice(0, 10), missingFonts, smallTargets, overlaps, tinyText: tinyText(), tabBar: tabBar() },
     minTarget: opts.minTarget || 32,
     targets,
   };
