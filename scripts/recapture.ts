@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { captureSite, closeBrowser } from "../src/capture/capture.js";
 import { homeSites, hostOf } from "../src/db.js";
+import { curatedIndustry } from "../src/analysis/industry.js";
 
 const args = process.argv.slice(2);
 const urls: string[] = args.filter((a) => !a.startsWith("--")).flatMap((a) => (a.endsWith(".json") ? JSON.parse(readFileSync(a, "utf8")).sites.map((s: { url: string }) => s.url) : [a]));
@@ -16,7 +17,7 @@ await Promise.all(
     while (queue.length) {
       const h = queue.shift()!;
       try {
-        await captureSite(h.url, { name: h.name, tags: h.tags, industry: h.tags.includes("curated") ? h.industry : undefined, page: "home" });
+        await captureSite(h.url, { name: h.name, tags: h.tags, industry: curatedIndustry(h), page: "home" });
         ok++;
       } catch (e) {
         console.log("✗", h.url, (e as Error).message.split("\n")[0]);

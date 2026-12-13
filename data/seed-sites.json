@@ -933,41 +933,58 @@
   },
   {
    "url": "https://oku.club",
-   "industry": [],
+   "industry": [
+    "social",
+    "media"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Oku"
   },
   {
    "url": "https://pampam.city",
-   "industry": [],
+   "industry": [
+    "travel"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "PamPam"
   },
   {
    "url": "https://www.honeybook.com",
-   "industry": [],
+   "industry": [
+    "productivity"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "HoneyBook"
   },
   {
    "url": "https://webflow.com",
-   "industry": [],
+   "industry": [
+    "website-builder",
+    "design"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Webflow"
   },
   {
    "url": "https://shuttle.zip",
-   "industry": [],
+   "industry": [
+    "productivity"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Shuttle"
   },
@@ -981,273 +998,376 @@
   },
   {
    "url": "https://incident.io",
-   "industry": [],
+   "industry": [
+    "devtools"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "incident.io"
   },
   {
    "url": "https://maze.co",
-   "industry": [],
+   "industry": [
+    "design"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Maze"
   },
   {
    "url": "https://mixpanel.com",
-   "industry": [],
+   "industry": [
+    "marketing"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Mixpanel"
   },
   {
    "url": "https://wellfound.com",
-   "industry": [],
+   "industry": [
+    "hr"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Wellfound"
   },
   {
    "url": "https://calendly.com",
-   "industry": [],
+   "industry": [
+    "productivity"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Calendly"
   },
   {
    "url": "https://structured.app",
-   "industry": [],
+   "industry": [
+    "productivity"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Structured"
   },
   {
    "url": "https://givingli.com",
-   "industry": [],
+   "industry": [
+    "ecommerce"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Givingli"
   },
   {
    "url": "https://www.tines.com",
-   "industry": [],
+   "industry": [
+    "security"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Tines"
   },
   {
    "url": "https://hex.tech",
-   "industry": [],
+   "industry": [
+    "devtools"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Hex"
   },
   {
    "url": "https://aboard.com",
-   "industry": [],
+   "industry": [
+    "agency",
+    "ai"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Aboard"
   },
   {
    "url": "https://current.com",
-   "industry": [],
+   "industry": [
+    "fintech"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Current"
   },
   {
    "url": "https://sprig.com",
-   "industry": [],
+   "industry": [
+    "marketing"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Sprig"
   },
   {
    "url": "https://www.deel.com",
-   "industry": [],
+   "industry": [
+    "hr"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Deel"
   },
   {
    "url": "https://teachable.com",
-   "industry": [],
+   "industry": [
+    "education"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Teachable"
   },
   {
    "url": "https://www.titan.com",
-   "industry": [],
+   "industry": [
+    "fintech"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Titan"
   },
   {
    "url": "https://beside.com",
-   "industry": [],
+   "industry": [
+    "ai"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Beside"
   },
   {
    "url": "https://trawelt.com",
-   "industry": [],
+   "industry": [
+    "travel"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Trawelt"
   },
   {
    "url": "https://retool.com",
-   "industry": [],
+   "industry": [
+    "devtools"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Retool"
   },
   {
    "url": "https://www.cakeequity.com",
-   "industry": [],
+   "industry": [
+    "fintech"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Cake Equity"
   },
   {
    "url": "https://customer.io",
-   "industry": [],
+   "industry": [
+    "marketing"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Customer.io"
   },
   {
    "url": "https://1password.com",
-   "industry": [],
+   "industry": [
+    "security"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "1Password"
   },
   {
    "url": "https://sanalabs.com",
-   "industry": [],
+   "industry": [
+    "ai"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Sana"
   },
   {
    "url": "https://www.amplemarket.com",
-   "industry": [],
+   "industry": [
+    "marketing"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Amplemarket"
   },
   {
    "url": "https://www.oysterhr.com",
-   "industry": [],
+   "industry": [
+    "hr"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Oyster"
   },
   {
    "url": "https://robot.com",
-   "industry": [],
+   "industry": [
+    "hardware"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Robot.com"
   },
   {
    "url": "https://www.sequencehq.com",
-   "industry": [],
+   "industry": [
+    "fintech"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Sequence"
   },
   {
    "url": "https://monday.com",
-   "industry": [],
+   "industry": [
+    "productivity"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "monday.com"
   },
   {
    "url": "https://maximatherapy.com",
-   "industry": [],
+   "industry": [
+    "health"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Maxima Therapy"
   },
   {
    "url": "https://www.patreon.com",
-   "industry": [],
+   "industry": [
+    "media"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Patreon"
   },
   {
    "url": "https://www.theleap.co",
-   "industry": [],
+   "industry": [
+    "ecommerce"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "The Leap"
   },
   {
    "url": "https://incommonwith.com",
-   "industry": [],
+   "industry": [
+    "ecommerce"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "In Common With"
   },
   {
    "url": "https://www.shopify.com",
-   "industry": [],
+   "industry": [
+    "ecommerce"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Shopify"
   },
   {
    "url": "https://www.squarespace.com",
-   "industry": [],
+   "industry": [
+    "website-builder"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Squarespace"
   },
   {
    "url": "https://grain.com",
-   "industry": [],
+   "industry": [
+    "productivity"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Grain"
   },
@@ -1261,49 +1381,68 @@
   },
   {
    "url": "https://raggededge.com",
-   "industry": [],
+   "industry": [
+    "agency"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Ragged Edge"
   },
   {
    "url": "https://www.passionfroot.me",
-   "industry": [],
+   "industry": [
+    "marketing"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Passionfroot"
   },
   {
    "url": "https://assemblycoffee.co.uk",
-   "industry": [],
+   "industry": [
+    "food",
+    "ecommerce"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Assembly Coffee"
   },
   {
    "url": "https://dub.co",
-   "industry": [],
+   "industry": [
+    "marketing"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Dub"
   },
   {
    "url": "https://clickup.com",
-   "industry": [],
+   "industry": [
+    "productivity"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "ClickUp"
   },
   {
    "url": "https://www.charma.io",
-   "industry": [],
+   "industry": [
+    "ecommerce"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Charma"
   },
@@ -1325,57 +1464,80 @@
   },
   {
    "url": "https://fruitful.com",
-   "industry": [],
+   "industry": [
+    "fintech"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Fruitful"
   },
   {
    "url": "https://phantom.com",
-   "industry": [],
+   "industry": [
+    "fintech"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Phantom"
   },
   {
    "url": "https://www.paraform.com",
-   "industry": [],
+   "industry": [
+    "hr"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Paraform"
   },
   {
    "url": "https://www.base.org",
-   "industry": [],
+   "industry": [
+    "fintech"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Base"
   },
   {
    "url": "https://www.jasper.ai",
-   "industry": [],
+   "industry": [
+    "ai",
+    "marketing"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Jasper"
   },
   {
    "url": "https://miro.com",
-   "industry": [],
+   "industry": [
+    "productivity",
+    "design"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Miro"
   },
   {
    "url": "https://dovetail.com",
-   "industry": [],
+   "industry": [
+    "design"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Dovetail"
   },
@@ -1389,33 +1551,46 @@
   },
   {
    "url": "https://squareup.com",
-   "industry": [],
+   "industry": [
+    "fintech"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Square"
   },
   {
    "url": "https://www.gofundme.com",
-   "industry": [],
+   "industry": [
+    "nonprofit"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "GoFundMe"
   },
   {
    "url": "https://base44.com",
-   "industry": [],
+   "industry": [
+    "ai",
+    "devtools"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Base44"
   },
   {
    "url": "https://www.featurebase.app",
-   "industry": [],
+   "industry": [
+    "productivity"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Featurebase"
   },
@@ -1429,17 +1604,23 @@
   },
   {
    "url": "https://www.paypal.com",
-   "industry": [],
+   "industry": [
+    "fintech"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "PayPal"
   },
   {
    "url": "https://www.klarna.com",
-   "industry": [],
+   "industry": [
+    "fintech"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Klarna"
   },
@@ -1453,25 +1634,35 @@
   },
   {
    "url": "https://www.xero.com",
-   "industry": [],
+   "industry": [
+    "fintech"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Xero"
   },
   {
    "url": "https://merchants.doordash.com",
-   "industry": [],
+   "industry": [
+    "food"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "DoorDash Merchant"
   },
   {
    "url": "https://www.mural.co",
-   "industry": [],
+   "industry": [
+    "productivity",
+    "design"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Mural"
   },
@@ -1485,9 +1676,13 @@
   },
   {
    "url": "https://www.atlassian.com/software/jira",
-   "industry": [],
+   "industry": [
+    "productivity",
+    "devtools"
+   ],
    "tags": [
-    "research"
+    "research",
+    "curated-industry"
    ],
    "name": "Jira"
   }

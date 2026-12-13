@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { allSites, saveSite, SHOTS } from "../src/db.js";
 import { buildDna } from "../src/analysis/dna.js";
 import type { RawPage } from "../src/types.js";
+import { curatedIndustry } from "../src/analysis/industry.js";
 
 let n = 0;
 let skipped = 0;
@@ -16,7 +17,7 @@ for (const site of allSites()) {
     continue;
   }
   const raw = JSON.parse(readFileSync(rawPath, "utf8")) as RawPage;
-  const manual = site.tags.includes("curated") ? site.industry : undefined;
+  const manual = curatedIndustry(site);
   const dna = buildDna(raw, { industry: manual });
   // los recortes dependen de los límites de sección (crudos), no de la clasificación
   const shots = new Map(site.dna.sections.map((s) => [s.idx, { shot: s.shot, thumb: s.thumb }]));

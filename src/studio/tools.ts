@@ -18,6 +18,7 @@ import { checkScreen, probeFindings, type StudioFinding } from "./check.js";
 import { layoutBoard } from "./layout.js";
 import { renderOverview, renderScreen, tailwindSource } from "./render.js";
 import * as store from "./store.js";
+import { curatedIndustry } from "../analysis/industry.js";
 
 let queue = Promise.resolve();
 function serial<T>(fn: () => Promise<T>): Promise<T> {
@@ -480,7 +481,7 @@ export function registerStudioTools(server: McpServer) {
       const shotOf = (s: typeof site) => (idx !== undefined ? s!.dna.sections.find((x) => x.idx === idx)?.shot : s!.shots.hero);
       if (!shotOf(site) || !existsSync(shotOf(site)!)) {
         const s0 = site;
-        await serial(() => captureSite(s0.url, { name: s0.name, tags: s0.tags, industry: s0.tags.includes("curated") ? s0.industry : undefined, page: s0.page, viewport: s0.viewport })).catch(() => undefined);
+        await serial(() => captureSite(s0.url, { name: s0.name, tags: s0.tags, industry: curatedIndustry(s0), page: s0.page, viewport: s0.viewport })).catch(() => undefined);
         site = findSite(site.id) ?? site;
       }
       const shot = shotOf(site);

@@ -164,7 +164,7 @@ export function buildDna(raw: RawPage, opts: { industry?: string[] } = {}): Dna 
   const typography = analyzeTypography(raw.texts);
   const bgRgb = parseColor(palette.background)!;
 
-  const classified = classifySections(raw.sections, raw.viewport.h, raw.pageHeight);
+  const classified = classifySections(raw.sections, raw.viewport.h, raw.pageHeight, raw.finalUrl || raw.url);
   const sections: ClassifiedSection[] = raw.sections.map((s, i) => {
     const c = parseColor(s.bg);
     const flat = c ? (c.a < 1 ? flatten(c, bgRgb) : c) : bgRgb;
@@ -237,8 +237,11 @@ export function buildDna(raw: RawPage, opts: { industry?: string[] } = {}): Dna 
   if (m.webgl) motion.push("webgl");
   if (m.animations > 5) motion.push("css-animations");
 
-  const text = [raw.title, raw.description, ...raw.sections.flatMap((s) => s.headings)].join(" ");
-  const industry = opts.industry?.length ? opts.industry : inferIndustry(text);
+  const text = raw.sections.flatMap((s) => s.headings).join(" ");
+  // título, descripción y el primer titular de la página (el h1 del hero, casi siempre)
+  const firstHeading = raw.sections.find((s) => s.headings.length)?.headings[0] ?? "";
+  const strong = [raw.title, raw.description, firstHeading].join(" ");
+  const industry = opts.industry?.length ? opts.industry : inferIndustry(text, strong);
   // un navbar sticky que el DOM deja al final se VE arriba: la composición lo pone primero
   const types = sections.map((s) => s.type);
   const navAt = types.indexOf("navbar");

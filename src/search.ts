@@ -4,6 +4,7 @@ import { openDb, getSite } from "./db.js";
 import { SECTION_SYNONYMS, sectionTypeFromQuery } from "./analysis/sections.js";
 import type { SectionType, SiteRecord } from "./types.js";
 import { tasteBoosts } from "./taste.js";
+import { matchStyle, styleIsEmpty, understandQuery, type StyleFilter, type Understood } from "./query.js";
 
 const STOP = new Set(
   (
@@ -56,6 +57,18 @@ export interface SearchOptions {
   limit?: number;
   offset?: number;
   excludeSites?: string[];
+  /** filtro de estilo explícito: duro (lo que no cumple queda fuera) */
+  style?: StyleFilter;
+  /** no inferir tema/industria/estilo de la consulta */
+  literal?: boolean;
+}
+
+/** Lo que se aplicó y de dónde salió: el parámetro o la consulta. */
+export interface Applied {
+  theme?: { value: string; from: "parámetro" | "consulta" };
+  industry?: { value: string; from: "parámetro" | "consulta" };
+  style?: Record<string, { value: unknown; from: "parámetro" | "consulta" }>;
+  section_type?: { value: string; from: "parámetro" | "consulta" };
 }
 
 export interface SearchHit {
@@ -72,10 +85,24 @@ export interface SearchHit {
   sectionIdx?: number;
 }
 
-export function search(o: SearchOptions): { hits: SearchHit[]; total: number; inferredType?: SectionType } {
+export function search(o: SearchOptions): { hits: SearchHit[]; total: number; inferredType?: SectionType; understood: Applied } {
   const db = openDb();
   const limit = Math.min(30, Math.max(1, o.limit ?? 8));
   const inferredType = o.sectionType ?? sectionTypeFromQuery(o.query);
+  const u: Understood = o.literal ? { style: {}, matched: [] } : understandQuery(o.query);
+  const theme = o.theme ?? u.theme;
+  const industry = o.industry ?? u.industry;
+  const hardStyle = o.style ?? {};
+  const softStyle: StyleFilter = {};
+  for (const [k, v] of Object.entries(u.style)) if (v !== undefined && (hardStyle as Record<string, unknown>)[k] === undefined) (softStyle as Record<string, unknown>)[k] = v;
+  const understood: Applied = {};
+  if (theme) understood.theme = { value: theme, from: o.theme ? "parámetro" : "consulta" };
+  if (industry) understood.industry = { value: industry, from: o.industry ? "parámetro" : "consulta" };
+  if (inferredType) understood.section_type = { value: inferredType, from: o.sectionType ? "parámetro" : "consulta" };
+  const styleOut: NonNullable<Applied["style"]> = {};
+  for (const [k, v] of Object.entries(hardStyle)) if (v !== undefined) styleOut[k] = { value: v, from: "parámetro" };
+  for (const [k, v] of Object.entries(softStyle)) styleOut[k] = { value: v, from: "consulta" };
+  if (Object.keys(styleOut).length) understood.style = styleOut;
   const kind = o.kind ?? (inferredType ? "section" : "any");
   const fts = buildFtsQuery(o.query);
 
@@ -132,20 +159,31 @@ export function search(o: SearchOptions): { hits: SearchHit[]; total: number; in
           why.push(`es una sección ${sec.type} (${Math.round(sec.confidence * 100)}%)`);
         } else score -= 0.6;
       }
-      if (o.theme && (sec.dark ? "dark" : "light") !== o.theme) score -= 0.5;
+      if (theme && (sec.dark ? "dark" : "light") !== theme) score -= 0.5;
     }
-    if (o.theme) {
-      if (s.dna.theme === o.theme) {
+    if (theme) {
+      if (s.dna.theme === theme) {
         score += 0.3;
-        why.push(`tema ${o.theme}`);
+        why.push(`tema ${theme}`);
       } else if (r.kind === "site") score -= 0.6;
     }
-    if (o.industry) {
-      const ind = o.industry.toLowerCase();
+    if (industry) {
+      const ind = industry.toLowerCase();
       if (s.industry.includes(ind) || s.tags.includes(ind)) {
         score += 0.4;
         why.push(`industria ${ind}`);
-      } else score -= 0.2;
+      } else score -= o.industry ? 0.2 : 0.3;
+    }
+    if (!styleIsEmpty(hardStyle)) {
+      const m = matchStyle(s.dna, hardStyle);
+      if (m.misses.length) continue;
+      score += 0.2 * m.hits.length;
+      why.push(...m.hits);
+    }
+    if (!styleIsEmpty(softStyle)) {
+      const m = matchStyle(s.dna, softStyle);
+      score += 0.25 * m.hits.length - 0.25 * m.misses.length;
+      why.push(...m.hits);
     }
     const b = boosts.get(siteId) ?? 0;
     if (b) {
@@ -165,7 +203,7 @@ export function search(o: SearchOptions): { hits: SearchHit[]; total: number; in
     return n < 2;
   });
   const offset = o.offset ?? 0;
-  return { hits: diverse.slice(offset, offset + limit), total: diverse.length, inferredType };
+  return { hits: diverse.slice(offset, offset + limit), total: diverse.length, inferredType, understood };
 }
 
 export function searchDesignDocs(query: string, limit = 5) {

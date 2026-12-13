@@ -14,6 +14,7 @@ import { fontAvailability } from "../analysis/fonts.js";
 import { captureSite, extractSectionTree } from "../capture/capture.js";
 import type { SiteRecord } from "../types.js";
 import { handleStudio } from "./studio-routes.js";
+import { curatedIndustry } from "../analysis/industry.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const APP = () => readFileSync(join(here, "app.html"), "utf8");
@@ -243,7 +244,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     if (p.startsWith("/api/capture/") && req.method === "POST") {
       const s = findSite(decodeURIComponent(p.slice(13)));
       if (!s) return send(res, 404, { error: "no existe" });
-      const r = await serial(() => captureSite(s.url, { name: s.name, tags: s.tags, industry: s.tags.includes("curated") ? s.industry : undefined, page: s.page, viewport: s.viewport }));
+      const r = await serial(() => captureSite(s.url, { name: s.name, tags: s.tags, industry: curatedIndustry(s), page: s.page, viewport: s.viewport }));
       return send(res, 200, { ok: true, ref_id: r.record.id });
     }
     if (p.startsWith("/img/")) return serveImage(res, decodeURIComponent(p.slice(5)), url.searchParams.get("size") ?? "thumb");

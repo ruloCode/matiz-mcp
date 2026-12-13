@@ -29,6 +29,7 @@ import { registerStudioPrompt, registerStudioTools } from "./studio/tools.js";
 
 import { existsSync } from "node:fs";
 import { fail, guard, image, ok, text, type Content } from "./mcp-util.js";
+import { curatedIndustry } from "./analysis/industry.js";
 
 /** Resumen compacto del DNA: lo que un agente necesita para construir, sin ruido. */
 function tokens(d: Dna) {
@@ -170,7 +171,7 @@ server.registerTool(
     const wanted = a.image === "none" ? undefined : site.shots.heroThumb;
     if (a.image !== "none" && (!wanted || !existsSync(wanted))) {
       const s0 = site;
-      await serial(() => captureSite(s0.url, { name: s0.name, tags: s0.tags, industry: s0.tags.includes("curated") ? s0.industry : undefined })).catch(() => undefined);
+      await serial(() => captureSite(s0.url, { name: s0.name, tags: s0.tags, industry: curatedIndustry(s0) })).catch(() => undefined);
       site = findSite(site.id) ?? site;
     }
     const sec = idx !== undefined ? site.dna.sections.find((s) => s.idx === idx) : undefined;
