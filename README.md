@@ -15,7 +15,7 @@ Además responde preguntas que ninguna galería responde:
 - *¿Mi build se parece a la referencia? ¿Qué le falta?* Lo mide sobre tu `localhost`.
 - *¿Qué me gustó en este proyecto?* Guarda una memoria de gusto que reordena las búsquedas.
 
-También tiene **apps de iOS**: pantallas reales de la App Store, medidas igual que los sitios (paleta con rol, si la pantalla es limpia, si sus tarjetas se separan con sombra, borde o nada, el radio) y clasificadas por tipo (paywall, onboarding, ajustes, lista…). Así el agente puede pedir *«un paywall oscuro y limpio con sombras suaves»* y recibir pantallas que lo cumplen por medida, no por etiqueta.
+También tiene **apps de iOS**: pantallas reales de la App Store, medidas igual que los sitios (paleta con rol, si la pantalla es limpia, el radio) y clasificadas por tipo (paywall, onboarding, ajustes, lista…). Así el agente puede pedir *«ajustes de iOS oscuros y limpios»* y recibir pantallas que lo cumplen por medida, no por etiqueta. Las sombras de las apps todavía no se publican: el detector no pasó su puerta de exactitud (ver abajo).
 
 Y tiene un **Estudio**: un lienzo tipo Figma donde tu agente diseña las pantallas *antes* de tocar el código del proyecto, con el sistema de una marca medida, y donde tú comentas sobre cualquier elemento. Matiz no diseña ni llama a ningún modelo: diseña el modelo que ya usas, con los datos de Matiz.
 
@@ -96,7 +96,7 @@ pnpm build:site            # regenera la landing con las cifras reales del corpu
 | Tool | Para qué |
 |---|---|
 | `search_references` | Busca sitios o secciones (hero, pricing, faq…) en español o inglés. Trae tokens, secuencia y miniatura. **Entiende la consulta**: tema, industria y estilo («limpio», «con sombras suaves», «pill», «mucho aire») se aplican y la respuesta dice qué entendió (`understood`). `style` filtra duro por lo medido. Con `platform: "ios"` (o «app de iPhone» en la consulta) busca pantallas de apps por `screen_type`, tema y estilo. Máximo 2 resultados por sitio o app. |
-| `get_reference` | Todo lo medido de un sitio o sección: paleta con roles, niveles tipográficos, escalas y el porqué de cada sección. Con `app:<id>` o `app:<id>#n`, el resumen de una app o una pantalla (enmarcado, tipo y motivo, paleta, elevación, radio). |
+| `get_reference` | Todo lo medido de un sitio o sección: paleta con roles, niveles tipográficos, escalas y el porqué de cada sección. Con `app:<id>` o `app:<id>#n`, el resumen de una app o una pantalla (enmarcado, tipo y motivo, paleta, radio). |
 | `get_brand_kit` | Todo para replicar una marca: variables CSS que el sitio declara (con su nombre), roles de color con contraste y su variable de origen, escala tipográfica real, fuentes con alternativa libre, logo, botones, tarjeta, input, link, movimiento y qué la hace única frente al corpus. Con el análisis profundo suma cada variante de botón, tarjeta, pill e input con su CSS y su **hover medido en vivo**, la jerarquía h1–h4, la unidad base y el ritmo de secciones, las sombras, las curvas y lo que entra al hacer scroll. Exporta a CSS, Tailwind v4, DTCG o DESIGN.md. Ver [docs/brand-dna.md](docs/brand-dna.md). |
 | `get_section_blueprint` | El esqueleto de una sección (rejilla, columnas, gaps, padding, jerarquía tipográfica, bloques repetidos) + un componente React/Tailwind con las medidas reales. Texto de relleno: toma la estructura, no el copy. |
 | `open_gallery` | Abre la galería local (estilo Mobbin) en el navegador. |

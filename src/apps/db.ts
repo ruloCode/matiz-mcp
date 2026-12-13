@@ -1,5 +1,6 @@
 // Apps de iOS en el corpus local: tablas aditivas junto a las de sitios (corpus.db).
 import { openDb } from "../db.js";
+import { ELEVATION_PUBLISHED } from "./types.js";
 import { nameColor, parseColor } from "../analysis/color.js";
 import { SCREEN_SYNONYMS } from "./screen-type.js";
 import { summarizeApp } from "./aggregate.js";
@@ -57,9 +58,9 @@ export function screenTags(s: AppScreen): string {
     m.theme === "dark" ? "dark oscuro" : m.theme === "light" ? "light claro" : "",
     acc && !acc.neutral ? `${acc.family} ${acc.en} ${acc.es} accent acento` : "",
     m.metrics?.clean ? "clean limpio limpia minimal minimalista" : "",
-    m.elevation?.style === "shadow" ? "shadow shadows sombras sombra elevation tarjetas cards" : "",
-    m.elevation?.style === "border" ? "border bordes hairline separadores" : "",
-    m.elevation?.style === "flat" ? "flat plano" : "",
+    ELEVATION_PUBLISHED && m.elevation?.style === "shadow" ? "shadow shadows sombras sombra elevation tarjetas cards" : "",
+    ELEVATION_PUBLISHED && m.elevation?.style === "border" ? "border bordes hairline separadores" : "",
+    ELEVATION_PUBLISHED && m.elevation?.style === "flat" ? "flat plano" : "",
     (m.metrics?.photo_share ?? 0) > 0.3 ? "photos fotos imágenes" : "",
     m.framing,
   ].join(" ");

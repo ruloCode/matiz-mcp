@@ -4,7 +4,7 @@ import { buildFtsQuery } from "../search.js";
 import { understandQuery, type StyleFilter } from "../query.js";
 import { allApps, appsDb, type StoredApp } from "./db.js";
 import { SCREEN_SYNONYMS } from "./screen-type.js";
-import { SCREEN_TYPES, type AppScreen, type ScreenType } from "./types.js";
+import { ELEVATION_PUBLISHED, SCREEN_TYPES, type AppScreen, type ScreenType } from "./types.js";
 
 /** Género de la App Store → industria de Matiz (las mismas de los sitios). */
 export const GENRE_INDUSTRY: Record<string, string> = {
@@ -71,7 +71,8 @@ export function matchScreenStyle(s: AppScreen, f: StyleFilter): { hits: string[]
   const unmeasured: string[] = [];
   const el = m.elevation?.style;
   if (f.shadows) {
-    if (!el || el === "none") unmeasured.push("sombras");
+    if (!ELEVATION_PUBLISHED) unmeasured.push("sombras (en apps la elevación no se publica: no pasó su puerta de exactitud)");
+    else if (!el || el === "none") unmeasured.push("sombras");
     else if (f.shadows === "none") (el === "flat" || el === "border" ? hits.push(`sin sombras (tarjetas ${el === "flat" ? "planas" : "con borde"})`) : misses.push(`tarjetas con ${el}`));
     else (el === "shadow" ? hits.push(`tarjetas con sombra medida${m.elevation?.spread ? ` (~${m.elevation.spread} pt)` : ""}`) : misses.push(`tarjetas ${el}, sin sombra`));
   }

@@ -66,7 +66,8 @@ nombre / id / URL ──API pública de Apple (iTunes Search/Lookup)──► ca
    └──────────────► apps/analyze.ts (TS puro sobre RGBA que decodifica Chromium)
                       1) enmarcado: raw (interfaz sola) · framed (teléfono en un montaje) · promo (arte)
                       2) dentro de la pantalla: máscara de fotos → paleta con roles, tema, limpieza,
-                         elevación por halo (sombra / borde / plano) y radio por ajuste de esquina
+                         elevación por halo (sombra / borde / plano; medida pero NO publicada: 36 % en
+                         el set de ajuste, la puerta pide 80 %) y radio por ajuste de esquina
                       3) screen-type.ts: tipo por reglas sobre el texto, con motivos
                       4) aggregate.ts: lo que se repite entre pantallas (el acento exige ≥ 2)
 ```

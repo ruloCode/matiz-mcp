@@ -47,6 +47,14 @@ export interface ScreenMetrics {
   clean: boolean;
 }
 
+/**
+ * Puerta de design.md: la elevación (sombra / borde / plano) se publica solo si su estilo acierta
+ * ≥ 80 % contra pantallas etiquetadas a ojo. En 0.4.0 acertó 36 % en el set de ajuste
+ * (research/eval/report-ios-ajuste.json): se sigue midiendo, pero ninguna tool la expone ni filtra
+ * por ella.
+ */
+export const ELEVATION_PUBLISHED = false;
+
 export interface Elevation {
   cards: number;
   shadow: number;

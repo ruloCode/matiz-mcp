@@ -161,8 +161,11 @@ test("búsqueda de apps: tipo y tema salen de la consulta; máx. 2 pantallas por
 });
 
 test("búsqueda de apps: el filtro de estilo duro deja fuera lo que no cumple y dice qué no se mide", () => {
-  const r = searchAppScreens({ query: "pantalla", style: { shadows: "none" }, limit: 30 });
-  assert.ok(r.hits.length > 0 && r.hits.every((h) => h.app.id === "app:lista" && h.screen.measure.elevation?.style === "border"));
+  const r = searchAppScreens({ query: "pantalla", style: { clean: true }, limit: 30 });
+  assert.ok(r.hits.length > 0 && r.hits.every((h) => h.screen.measure.metrics?.clean === true));
+  // la elevación de apps no pasó su puerta: el filtro de sombras se reporta como no medido
+  const sh = searchAppScreens({ query: "pantalla", style: { shadows: "none" } });
+  assert.ok((sh.understood.not_measured_in_apps as string[]).some((x) => x.startsWith("sombras")));
   const t = searchAppScreens({ query: "settings", style: { pairing: "serif" } });
   assert.ok((t.understood.not_measured_in_apps as string[]).some((x) => x.startsWith("tipografía")));
 });
@@ -172,8 +175,10 @@ test("consulta → tipo de pantalla (es/en) y estilo de una pantalla", () => {
   assert.equal(screenTypeFromQuery("onboarding with soft shadows"), "onboarding");
   assert.equal(screenTypeFromQuery("algo bonito"), undefined);
   const s = getApp("app:calmo")!.screens[0];
-  assert.deepEqual(matchScreenStyle(s, { shadows: "subtle", clean: true }).misses, []);
-  assert.equal(matchScreenStyle(s, { shadows: "none" }).misses.length, 1);
+  assert.deepEqual(matchScreenStyle(s, { clean: true }).misses, []);
+  assert.equal(matchScreenStyle(s, { clean: false }).misses.length, 1);
+  assert.equal(matchScreenStyle(s, { shadows: "none" }).misses.length, 0);
+  assert.ok(matchScreenStyle(s, { shadows: "none" }).unmeasured[0].startsWith("sombras"));
 });
 
 test("parecido entre apps: misma app = 1 en tema; distinta categoría no suma", () => {

@@ -2,6 +2,7 @@
 // Servidor MCP (stdio). Lo que lo separa de Mobbin: cada referencia trae DATOS para construir
 // (tokens, tipografía medida, secuencia de secciones, DESIGN.md) además de la imagen, y hay
 // tools para composición, pares tipográficos, paletas con evidencia, crítica y gusto.
+import { ELEVATION_PUBLISHED } from "./apps/types.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -111,7 +112,7 @@ const server = new McpServer(
       "5) al terminar, critique_against_reference con la URL local del build. Cita siempre la URL original del sitio. " +
       "Si el corpus no cubre lo que necesitas, capture_site agrega cualquier sitio público. " +
       "APPS DE iOS: search_references con platform 'ios' (o 'app de iphone' en la consulta) busca pantallas reales de la " +
-      "App Store por tipo (paywall, onboarding, settings…), tema y estilo medido (limpio, sombras, radio); capture_app agrega una app. " +
+      "App Store por tipo (paywall, onboarding, settings…), tema y estilo medido (limpio, radio; las sombras de apps no se publican aún); capture_app agrega una app. " +
       "Para diseñar una app, create_board con base_ref 'ios' o 'ios-dark' (sistema de Apple) o 'app:<id>' (una app medida). " +
       "ESTUDIO (diseñar pantallas antes del código, como en Figma): create_board fija el sistema (base_ref = marca medida), " +
       "put_screen dibuja cada pantalla en HTML + Tailwind con esos tokens y te devuelve la miniatura, check_screen la mide " +
@@ -428,7 +429,7 @@ server.registerTool(
     description:
       "Vecinos de una referencia por ADN de diseño (tema, fondo, acento, tipografía, escala, radios, sombras, densidad, " +
       "orden de secciones), con el desglose de en qué se parecen. Sirve para ampliar un moodboard o encontrar alternativas. " +
-      "Con una app ('app:<id>') compara apps de iOS por tema, fondo, acento, elevación, radio y limpieza.",
+      "Con una app ('app:<id>') compara apps de iOS por tema, fondo, acento, radio y limpieza.",
     inputSchema: {
       ref_id: z.string(),
       limit: z.number().int().min(1).max(15).default(6),
@@ -615,7 +616,7 @@ server.registerTool(
       if (a.accent_family) apps = apps.filter((x) => fam(x.summary.palette.accent) === a.accent_family!.toLowerCase());
       const st = a.style as StyleFilter | undefined;
       if (st?.clean !== undefined) apps = apps.filter((x) => ((x.summary.clean_share ?? 0) >= 0.5) === st.clean);
-      if (st?.shadows) apps = apps.filter((x) => (st.shadows === "none" ? x.summary.elevation === "flat" || x.summary.elevation === "border" : x.summary.elevation === "shadow"));
+      if (st?.shadows && ELEVATION_PUBLISHED) apps = apps.filter((x) => (st.shadows === "none" ? x.summary.elevation === "flat" || x.summary.elevation === "border" : x.summary.elevation === "shadow"));
       const palettes = apps.slice(0, a.limit).map((x) => {
         const p = x.summary.palette;
         const acc = p.accent && parseColor(p.accent);
@@ -626,11 +627,11 @@ server.registerTool(
           theme: x.summary.theme,
           roles: p,
           clean_share: x.summary.clean_share,
-          elevation: x.summary.elevation,
+          elevation: ELEVATION_PUBLISHED ? x.summary.elevation : undefined,
           accent_scale: acc ? tonalScale(acc) : undefined,
         };
       });
-      return ok([text({ platform: "ios", apps: apps.length, palettes, note: "Roles que se repiten entre las pantallas de interfaz de cada app (el acento exige ≥ 2 pantallas)." })]);
+      return ok([text({ platform: "ios", apps: apps.length, palettes, note: "Roles que se repiten entre las pantallas de interfaz de cada app (el acento exige ≥ 2 pantallas)." + (st?.shadows && !ELEVATION_PUBLISHED ? " El filtro de sombras no se aplicó: en apps la elevación no se publica (no pasó su puerta de exactitud)." : "") })]);
     }
     let sites = pickSites(a);
     if (a.style) sites = sites.filter((x) => matchStyle(x.dna, a.style as StyleFilter).misses.length === 0);
@@ -711,7 +712,7 @@ server.registerTool(
     title: "Capturar una app de iOS",
     description:
       "Agrega una app de iPhone al corpus desde la App Store (nombre, id o URL de apps.apple.com): baja sus capturas públicas, " +
-      "separa pantallas reales de montajes de marketing, mide paleta, limpieza, elevación (sombra/borde/plano) y radio, y " +
+      "separa pantallas reales de montajes de marketing, mide paleta, limpieza y radio, y " +
       "clasifica cada pantalla por su texto (en macOS, con el OCR del sistema). ~10–20 s.",
     inputSchema: {
       app: z.string().min(2).describe("Nombre ('Things 3'), id numérico o URL de apps.apple.com"),
@@ -858,7 +859,7 @@ server.registerTool(
           screen_types: count(ui.map((x) => x.measure.screenType ?? "sin texto")),
           themes: count(ui.map((x) => x.measure.theme ?? "?")),
           clean: ui.filter((x) => x.measure.metrics?.clean).length,
-          elevation: count(ui.map((x) => x.measure.elevation?.style ?? "?")),
+          ...(ELEVATION_PUBLISHED ? { elevation: count(ui.map((x) => x.measure.elevation?.style ?? "?")) } : {}),
           genres: count(apps.map((x) => x.genre)),
         },
       }),

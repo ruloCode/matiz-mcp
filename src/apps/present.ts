@@ -1,6 +1,7 @@
 // Cómo se entrega una app o una pantalla a un agente: lo medido, con su origen, sin ruido. Puro
 // salvo appImage (que baja la miniatura de la CDN de Apple la primera vez).
 import { deltaE, parseColor } from "../analysis/color.js";
+import { ELEVATION_PUBLISHED } from "./types.js";
 import type { StoredApp } from "./db.js";
 import type { AppScreen } from "./types.js";
 import { appIndustries } from "./find.js";
@@ -18,11 +19,11 @@ export function screenTokens(s: AppScreen) {
       accent: m.palette.accent,
     },
     contrast: m.palette?.contrast,
-    elevation: m.elevation && {
+    elevation: ELEVATION_PUBLISHED && m.elevation ? {
       style: m.elevation.style,
       cards: m.elevation.cards,
       shadow_spread_pt: m.elevation.spread,
-    },
+    } : undefined,
     radius_pt: m.radius,
     clean: m.metrics?.clean,
     metrics: m.metrics && {
@@ -70,7 +71,7 @@ export function appBody(app: StoredApp) {
       theme: sum.theme,
       palette: sum.palette,
       clean_share: sum.clean_share,
-      elevation: sum.elevation,
+      elevation: ELEVATION_PUBLISHED ? sum.elevation : undefined,
       radius_pt: sum.radius,
       screen_types: sum.screen_types,
     },
@@ -80,7 +81,7 @@ export function appBody(app: StoredApp) {
       screen_type: s.measure.screenType,
       theme: s.measure.theme,
       clean: s.measure.metrics?.clean,
-      elevation: s.measure.elevation?.style,
+      elevation: ELEVATION_PUBLISHED ? s.measure.elevation?.style : undefined,
       caption: s.measure.caption,
     })),
     note: "Medido sobre las capturas públicas de la App Store; las 'promo' son montajes de marketing y no se miden.",
@@ -100,12 +101,15 @@ export function appSimilarity(a: StoredApp, b: StoredApp): { score: number; part
     theme: A.theme && A.theme === B.theme ? 1 : 0,
     background: col(A.palette.background, B.palette.background),
     accent: A.palette.accent || B.palette.accent ? col(A.palette.accent, B.palette.accent) : 0.6,
-    elevation: A.elevation && B.elevation ? (A.elevation === B.elevation ? 1 : 0) : 0.4,
+    elevation: !ELEVATION_PUBLISHED ? 0 : A.elevation && B.elevation ? (A.elevation === B.elevation ? 1 : 0) : 0.4,
     radius: A.radius !== undefined && B.radius !== undefined ? Math.max(0, 1 - Math.abs(A.radius - B.radius) / 16) : 0.4,
     clean: A.clean_share !== undefined && B.clean_share !== undefined ? 1 - Math.abs(A.clean_share - B.clean_share) : 0.4,
     category: appIndustries(a).some((i) => appIndustries(b).includes(i)) || a.genre === b.genre ? 1 : 0,
   };
-  const w: Record<string, number> = { theme: 0.2, background: 0.15, accent: 0.2, elevation: 0.15, radius: 0.1, clean: 0.1, category: 0.1 };
+  const w: Record<string, number> = ELEVATION_PUBLISHED
+    ? { theme: 0.2, background: 0.15, accent: 0.2, elevation: 0.15, radius: 0.1, clean: 0.1, category: 0.1 }
+    : { theme: 0.2, background: 0.2, accent: 0.25, elevation: 0, radius: 0.1, clean: 0.15, category: 0.1 };
+  if (!ELEVATION_PUBLISHED) delete parts.elevation;
   const score = Object.entries(parts).reduce((s, [k, v]) => s + v * w[k], 0);
   for (const k of Object.keys(parts)) parts[k] = +parts[k].toFixed(2);
   return { score: +score.toFixed(3), parts };
